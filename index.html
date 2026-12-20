@@ -4,1027 +4,1142 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HMIT ITS 2026 Wrapped | Rekap Keuangan Tahunan</title>
-  <meta name="description" content="HMIT ITS Rangkai Asa 2026/2027 Financial Wrapped: Rekap interaktif arus kas bulanan, pengeluaran departemen, kepatuhan kas, penopang dana talangan, dan proyeksi kas 2027." />
+  <meta name="description" content="HMIT ITS Rangkai Asa 2026/2027 Financial Wrapped: Rekap interaktif arus kas bulanan, pengeluaran departemen, kepatuhan kas, dana talangan, dan estimasi kas 2027." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F7F5EE;
-      --cream-2: #EFECE1;
-      --paper: #FFFFFF;
-      --ink: #141416;
-      --ink-soft: #4F4F59;
-      --ink-muted: #767684;
-      --lime: #C8F560;
-      --lime-deep: #2B5900;
-      --cobalt: #2E5BFF;
-      --cobalt-soft: #E8EEFF;
-      --coral: #FF5A36;
-      --coral-soft: #FFEAE4;
-      --lavender: #D9C8FF;
-      --lavender-soft: #F3EEFF;
-      --butter: #FFE566;
-      --mint: #4BE3AC;
-      --dark: #151519;
-      --dark-card: #1F1F26;
-      --border: #141416;
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --radius-sm: 14px;
+      --canvas: #FAF8FF;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFFC;
+      --ink: #1E1B3A;
+      --ink-soft: #524D70;
+      --ink-muted: #767196;
+      --line: rgba(30, 27, 58, 0.09);
+
+      /* Studio Mallow Candy Pastels */
+      --sky: #5570FF;
+      --sky-soft: #EDF1FF;
+      --pink: #FF5E99;
+      --pink-soft: #FFF0F6;
+      --lemon: #FFD43B;
+      --lemon-soft: #FFFBEB;
+      --mint: #16B37C;
+      --mint-soft: #EAFBF4;
+      --lavender: #8B6CFF;
+      --lavender-soft: #F3F0FF;
+      --peach: #FF7849;
+      --peach-soft: #FFF3EE;
+
+      --clay-shadow: 0 12px 32px rgba(38, 30, 88, 0.07), 0 2px 6px rgba(38, 30, 88, 0.04), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      --clay-hover: 0 18px 38px rgba(38, 30, 88, 0.11), 0 4px 10px rgba(38, 30, 88, 0.06), inset 0 2px 0 rgba(255, 255, 255, 0.95);
       --spring: cubic-bezier(0.22, 1.28, 0.36, 1);
       --smooth: cubic-bezier(0.16, 1, 0.3, 1);
-      --shadow-card: 0 6px 0 #141416;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
-      overflow-x: clip;
-      max-width: 100%;
-    }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--cream);
-      background-image: radial-gradient(rgba(20, 20, 22, 0.08) 1px, transparent 1px);
-      background-size: 26px 26px;
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(640px 480px at 8% 4%, rgba(255, 212, 59, 0.22), transparent 70%),
+        radial-gradient(620px 520px at 94% 12%, rgba(255, 94, 153, 0.14), transparent 70%),
+        radial-gradient(700px 520px at 50% 96%, rgba(85, 112, 255, 0.14), transparent 70%),
+        var(--canvas);
       color: var(--ink);
-      line-height: 1.55;
+      font-size: 16px;
+      line-height: 1.58;
       overflow-x: clip;
       max-width: 100%;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .font-display { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -0.03em; }
+    .font-mallow { font-family: 'Bagel Fat One', cursive; font-weight: 400; letter-spacing: 0.01em; }
     .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    /* Ambient blobs */
-    .ambient-wrap {
-      position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
-    }
-    .blob {
-      position: absolute; border-radius: 999px; filter: blur(95px); opacity: 0.36;
-      animation: floatBlob 18s ease-in-out infinite alternate;
-    }
-    .blob-1 { width: 420px; height: 420px; background: var(--lime); top: -140px; left: -120px; }
-    .blob-2 { width: 380px; height: 380px; background: var(--lavender); top: 34%; right: -140px; animation-delay: -6s; }
-    .blob-3 { width: 360px; height: 360px; background: var(--butter); bottom: -120px; left: 20%; animation-delay: -11s; }
-    @keyframes floatBlob {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 25px) scale(1.1); }
-    }
-
-    /* Sticky Top Nav (works cleanly with overflow-x: clip) */
+    /* Sticky Glass Pill Navigation */
     .nav {
-      position: sticky; top: 10px; z-index: 40;
-      max-width: 1180px; margin: 12px auto 0; padding: 0 16px;
+      position: sticky; top: 12px; z-index: 40;
+      max-width: 1120px; margin: 12px auto 0; padding: 0 16px;
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(14px);
-      border: 2px solid var(--border);
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       border-radius: 999px;
-      padding: 7px 10px 7px 14px;
-      box-shadow: 0 4px 0 var(--border);
+      padding: 8px 10px 8px 16px;
+      box-shadow: 0 10px 30px rgba(38, 30, 88, 0.08), 0 1px 3px rgba(38, 30, 88, 0.05);
     }
     .brand {
-      display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); flex-shrink: 0;
     }
-    .brand-dot {
-      width: 30px; height: 30px; border-radius: 10px;
-      background: var(--cobalt); color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 13px;
-      border: 2px solid var(--border); transform: rotate(-6deg);
+    .brand-mallow {
+      width: 34px; height: 34px; border-radius: 13px;
+      background: linear-gradient(145deg, #6E87FF 0%, #445CE8 100%);
+      color: #fff; display: grid; place-items: center;
+      font-size: 15px; box-shadow: 0 5px 12px rgba(85, 112, 255, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      transform: rotate(-6deg);
       transition: transform 0.35s var(--spring);
     }
-    .brand:hover .brand-dot { transform: rotate(8deg) scale(1.08); }
-    .brand-text { font-weight: 800; font-size: 14px; white-space: nowrap; }
+    .brand:hover .brand-mallow { transform: rotate(8deg) scale(1.08); }
+    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+
     .nav-links {
-      display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none;
+      display: flex; align-items: center; gap: 4px;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a {
-      text-decoration: none; color: var(--ink-soft); font-size: 13px; font-weight: 700;
-      padding: 7px 13px; border-radius: 999px; white-space: nowrap;
-      transition: all 0.2s ease;
+      text-decoration: none; color: var(--ink-soft); font-size: 14px; font-weight: 700;
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
     }
-    .nav-links a:hover { background: var(--cream-2); color: var(--ink); }
-    .nav-cta {
-      background: var(--ink); color: var(--lime); border: 2px solid var(--border);
-      padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 13px;
-      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
-      min-height: 38px; flex-shrink: 0;
-      transition: transform 0.28s var(--spring), background 0.2s;
-    }
-    .nav-cta:hover { transform: translateY(-2px) scale(1.03); background: var(--cobalt); color: #fff; }
+    .nav-links a:hover { background: var(--lavender-soft); color: var(--ink); }
 
-    /* Mobile quick-jump pills */
-    .mobile-subnav {
-      display: none;
-      margin-top: 8px;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 2px 2px 4px;
-      -webkit-overflow-scrolling: touch;
+    .btn-clay {
+      border: none; cursor: pointer; font-family: inherit; font-weight: 800;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; min-height: 44px; padding: 10px 20px; font-size: 14.5px;
+      transition: transform 0.28s var(--spring), box-shadow 0.25s ease;
     }
-    .mobile-subnav::-webkit-scrollbar { display: none; }
-    .mobile-subnav a {
-      text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 800;
-      padding: 7px 13px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.94); border: 1.8px solid var(--border);
-      box-shadow: 0 2px 0 var(--border);
+    .btn-clay:active { transform: translateY(2px) scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #6780FF 0%, #4862EE 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(72, 98, 238, 0.32), 0 3px 0 #3249C4, inset 0 2px 2px rgba(255, 255, 255, 0.45);
     }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(72, 98, 238, 0.38), 0 5px 0 #3249C4, inset 0 2px 2px rgba(255, 255, 255, 0.45); }
+    .btn-soft {
+      background: #fff; color: var(--ink);
+      border: 1.5px solid var(--line);
+      box-shadow: 0 5px 14px rgba(30, 27, 58, 0.06), 0 2px 0 rgba(30, 27, 58, 0.08);
+    }
+    .btn-soft:hover { transform: translateY(-2px); background: var(--lemon-soft); }
+    .nav-recap { min-height: 38px; padding: 8px 18px; font-size: 14px; }
 
-    /* Marquee Ticker */
-    .marquee {
-      margin: 18px 0 0; overflow: hidden;
-      border-top: 2px solid var(--border); border-bottom: 2px solid var(--border);
-      background: var(--lime); padding: 9px 0;
+    /* Main Container */
+    .container {
+      max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px;
     }
-    .marquee-track {
-      display: flex; gap: 28px; width: max-content;
-      animation: ticker 32s linear infinite;
-      font-weight: 800; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase;
-    }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    section[id] { scroll-margin-top: 86px; }
 
-    /* Container */
-    .container { max-width: 1180px; margin: 0 auto; padding: 30px 20px 80px; }
-
-    /* Gentle scroll reveal (never blocks visibility) */
-    .reveal {
-      opacity: 0; transform: translateY(18px);
-      transition: opacity 0.55s var(--smooth), transform 0.6s var(--spring);
+    /* Soft Clay Card */
+    .clay {
+      background: var(--surface);
+      border-radius: 30px;
+      border: 1.5px solid rgba(30, 27, 58, 0.06);
+      padding: 28px;
+      box-shadow: var(--clay-shadow);
+      min-width: 0;
+      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--smooth);
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    /* Cards & Bento */
-    .card {
-      background: var(--paper); border: 2px solid var(--border);
-      border-radius: var(--radius-lg); padding: 26px; min-width: 0;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.35s var(--spring), box-shadow 0.35s var(--spring);
-    }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 0 var(--border); }
-    .card-dark {
-      background: var(--dark); color: #F9F9FB; border: 2px solid var(--border);
-      border-radius: var(--radius-lg); padding: 26px; min-width: 0;
-      box-shadow: 0 8px 0 var(--cobalt);
-    }
-    .pill {
+    .clay-lift:hover { transform: translateY(-4px); box-shadow: var(--clay-hover); }
+    .tag {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
-      border: 1.8px solid var(--border); background: var(--paper); color: var(--ink);
-      letter-spacing: 0.01em; max-width: 100%;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; line-height: 1.2;
+      background: var(--lavender-soft); color: var(--ink);
     }
-    .pill-lime { background: var(--lime); }
-    .pill-coral { background: var(--coral); color: #fff; }
-    .pill-cobalt { background: var(--cobalt); color: #fff; }
-    .pill-lavender { background: var(--lavender); }
-    .pill-butter { background: var(--butter); }
+    .tag-sky { background: var(--sky-soft); color: #2D46C9; }
+    .tag-mint { background: var(--mint-soft); color: #0B7A54; }
+    .tag-pink { background: var(--pink-soft); color: #C22563; }
+    .tag-lemon { background: var(--lemon-soft); color: #8A6100; }
+    .tag-peach { background: var(--peach-soft); color: #BF4215; }
 
-    /* HERO */
+    /* ============================================================
+       HERO: MARSHMALLOW INTRO + STUDIO MALLOW INTERACTIVE BUBBLE WRAP
+       ============================================================ */
     .hero-grid {
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: stretch;
-      margin-bottom: 22px;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: stretch;
     }
     .hero-left {
-      position: relative; overflow: hidden;
       display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
-      background: linear-gradient(155deg, #FFFFFF 0%, #FFFDF4 60%, #F4FBE4 100%);
+      background: linear-gradient(155deg, #FFFFFF 0%, #FBF9FF 55%, #FFF9F0 100%);
     }
-    .hero-title {
-      font-size: clamp(2.15rem, 4.6vw, 3.85rem);
-      line-height: 1.04; font-weight: 800; margin-top: 12px;
+    .hero-h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+      line-height: 1.05; color: var(--ink); margin-top: 12px;
     }
-    .hero-title .hl {
-      display: inline-block; background: var(--lime); padding: 0 11px;
-      border-radius: 14px; border: 2px solid var(--border); transform: rotate(-1.4deg);
+    .hero-h1 .pop-word {
+      color: var(--sky);
+      text-shadow: 0 4px 0 rgba(85, 112, 255, 0.18);
     }
-    .hero-title .hl2 {
-      display: inline-block; background: var(--cobalt); color: #fff; padding: 0 11px;
-      border-radius: 14px; border: 2px solid var(--border); transform: rotate(1.1deg);
+    .hero-lead {
+      font-size: 16px; color: var(--ink-soft); max-width: 520px; margin-top: 12px;
     }
-    .hero-sub { font-size: 15px; color: var(--ink-soft); max-width: 540px; font-weight: 500; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn-primary {
-      background: var(--cobalt); color: #fff; border: 2px solid var(--border);
-      padding: 13px 20px; border-radius: 999px; font-weight: 800; font-size: 14.5px;
-      cursor: pointer; box-shadow: 0 4px 0 var(--border); min-height: 46px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring);
+    .hero-balance {
+      background: linear-gradient(135deg, #EDF1FF 0%, #EAFBF4 100%);
+      border-radius: 22px; padding: 18px 20px;
+      border: 1.5px solid rgba(85, 112, 255, 0.14);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .btn-primary:hover { transform: translate(-2px, -3px); box-shadow: 2px 7px 0 var(--border); }
-    .btn-primary:active { transform: translate(0, 2px); box-shadow: 0 2px 0 var(--border); }
-    .btn-secondary {
-      background: var(--paper); color: var(--ink); border: 2px solid var(--border);
-      padding: 12px 18px; border-radius: 999px; font-weight: 800; font-size: 14px;
-      text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 var(--border); min-height: 46px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      transition: transform 0.25s var(--spring), background 0.2s;
+    .balance-label { font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+    .balance-val {
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 800; color: var(--ink); line-height: 1.1;
     }
-    .btn-secondary:hover { background: var(--butter); transform: translateY(-2px); }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .hero-right {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-      position: relative; overflow: hidden;
+    /* Bubble-Wrap Tactile Toy Box (Studio Mallow Signature!) */
+    .bubble-card {
+      background: linear-gradient(160deg, #F4F0FF 0%, #EDF3FF 52%, #FFF3F8 100%);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
     }
-    .hero-right::after {
-      content: ''; position: absolute; width: 220px; height: 220px; border-radius: 999px;
-      background: radial-gradient(circle, rgba(200, 245, 96, 0.24), transparent 70%);
-      top: -60px; right: -60px; pointer-events: none;
+    .bubble-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .big-rp {
-      font-size: clamp(1.65rem, 2.8vw, 2.55rem); font-weight: 800; color: var(--lime);
-      line-height: 1.1; margin: 10px 0 6px; white-space: nowrap;
+    .bubble-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px;
     }
-    .mini-stat-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    .bubble {
+      position: relative;
+      min-height: 76px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.55) 38%, rgba(212, 224, 255, 0.55) 100%);
+      box-shadow:
+        0 8px 16px rgba(68, 92, 232, 0.12),
+        inset 0 -5px 10px rgba(85, 112, 255, 0.16),
+        inset 0 3px 5px rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px 6px; text-align: center; font-family: inherit;
+      transition: transform 0.25s var(--spring), background 0.25s ease, box-shadow 0.25s ease;
     }
-    .mini-dark-box {
-      background: var(--dark-card); border: 1.5px solid rgba(255,255,255,0.14);
-      border-radius: 16px; padding: 12px 13px; min-width: 0;
+    .bubble:hover:not(.popped) { transform: scale(1.05); }
+    .bubble:active { transform: scale(0.92); }
+    .bubble .b-idle {
+      font-size: 13px; font-weight: 800; color: #4A59B5;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .mini-dark-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #A6A6B5; font-weight: 700; }
-    .mini-dark-val { font-size: 15px; font-weight: 800; margin-top: 3px; word-break: break-word; }
+    .bubble .b-reveal { display: none; }
+    .bubble.popped {
+      background: #FFFFFF;
+      border-color: rgba(30, 27, 58, 0.08);
+      box-shadow: inset 0 3px 8px rgba(30, 27, 58, 0.07);
+      transform: scale(0.97);
+      animation: popSquish 0.36s var(--spring);
+    }
+    @keyframes popSquish {
+      0% { transform: scale(1.12); }
+      45% { transform: scale(0.88); }
+      100% { transform: scale(0.97); }
+    }
+    .bubble.popped .b-idle { display: none; }
+    .bubble.popped .b-reveal { display: block; }
+    .b-num { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .b-lbl { font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-top: 2px; line-height: 1.2; }
+    .bubble-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13.5px; color: var(--ink-soft); font-weight: 600;
+    }
+    .micro-btn {
+      border: none; background: rgba(255, 255, 255, 0.85); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-family: inherit;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(30, 27, 58, 0.07);
+    }
+    .micro-btn:hover { background: #fff; }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 32px;
-    }
-    .kpi-card {
-      padding: 19px; border-radius: var(--radius-md); border: 2px solid var(--border);
-      box-shadow: 0 5px 0 var(--border); background: var(--paper); min-width: 0;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-      transition: transform 0.3s var(--spring);
-    }
-    .kpi-card:hover { transform: translateY(-4px) rotate(-0.4deg); }
-    .kpi-val { font-size: clamp(1.3rem, 2.1vw, 1.7rem); font-weight: 800; line-height: 1.1; }
-    .kpi-sub { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; }
-
-    /* Section Header */
+    /* ============================================================
+       SECTION HEADERS (Clean, Breathable, Zero Clutter)
+       ============================================================ */
+    .sec { margin-top: 56px; }
     .sec-head {
       display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-      gap: 14px; margin: 48px 0 18px;
+      gap: 14px; margin-bottom: 20px;
     }
-    section[id] { scroll-margin-top: 96px; }
-    .sec-title { font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.1; margin-top: 8px; }
-    .sec-desc { color: var(--ink-soft); font-size: 14px; max-width: 600px; margin-top: 6px; }
+    .sec-title {
+      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+      line-height: 1.1; color: var(--ink); margin-top: 8px;
+    }
+    .sec-desc {
+      font-size: 15px; color: var(--ink-soft); max-width: 620px; margin-top: 6px;
+    }
 
-    /* Segmented Toggle */
-    .seg {
-      display: inline-flex; padding: 4px; border-radius: 999px;
-      background: var(--cream-2); border: 2px solid var(--border); gap: 4px;
-      max-width: 100%; overflow-x: auto; scrollbar-width: none;
+    /* Soft Pill Toggle */
+    .pill-switch {
+      display: inline-flex; padding: 5px; border-radius: 999px;
+      background: var(--surface-soft); gap: 4px;
+      box-shadow: inset 0 2px 4px rgba(30, 27, 58, 0.06);
     }
-    .seg::-webkit-scrollbar { display: none; }
-    .seg button {
-      border: none; background: transparent; padding: 8px 14px; border-radius: 999px;
-      font-family: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer;
-      color: var(--ink-soft); white-space: nowrap; min-height: 36px;
+    .pill-switch button {
+      border: none; background: transparent; color: var(--ink-soft);
+      font-family: inherit; font-weight: 700; font-size: 14px;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; min-height: 38px;
       transition: all 0.25s var(--spring);
     }
-    .seg button.active {
-      background: var(--ink); color: var(--lime); box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+    .pill-switch button.active {
+      background: #fff; color: var(--ink);
+      box-shadow: 0 4px 12px rgba(30, 27, 58, 0.1);
     }
 
-    /* Monthly Chart */
-    .monthly-layout { display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 18px; align-items: stretch; }
-    .chart-scroll {
-      overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+    /* ============================================================
+       STUDIO MALLOW RECEIPT STATS + 2027 PROJECTION
+       ============================================================ */
+    .receipt-layout {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start;
     }
-    .chart-stage {
-      display: grid; grid-template-columns: repeat(10, minmax(48px, 1fr)); gap: 8px;
-      align-items: stretch; height: 260px; padding: 14px 4px 8px;
-      border-bottom: 2px solid var(--border); min-width: 520px;
+    .receipt-paper {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 28px 26px;
+      box-shadow: 0 18px 40px rgba(38, 30, 88, 0.09), 0 2px 6px rgba(38, 30, 88, 0.04);
+      border: 1.5px solid rgba(30, 27, 58, 0.07);
     }
-    .m-col {
+    .receipt-top {
+      text-align: center; padding-bottom: 16px;
+      border-bottom: 2px dashed rgba(30, 27, 58, 0.14);
+    }
+    .receipt-list {
+      padding: 16px 0; display: flex; flex-direction: column; gap: 12px;
+      border-bottom: 2px dashed rgba(30, 27, 58, 0.14);
+    }
+    .r-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      font-size: 14.5px;
+    }
+    .r-row span { color: var(--ink-soft); font-weight: 600; }
+    .r-row strong { color: var(--ink); font-weight: 700; white-space: nowrap; }
+    .r-row.sub-highlight {
+      background: var(--sky-soft); padding: 11px 14px; border-radius: 14px;
+      margin: 4px -4px;
+    }
+    .r-row.sub-highlight span { color: var(--ink); font-weight: 800; }
+    .r-row.sub-highlight strong { color: #2D46C9; font-size: 16px; }
+
+    .receipt-total {
+      padding-top: 18px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .receipt-grand {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    }
+    .receipt-grand-num {
+      font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; color: var(--mint);
+    }
+    .receipt-barcode {
+      margin-top: 16px; height: 28px; border-radius: 6px; opacity: 0.22;
+      background: repeating-linear-gradient(90deg, #1E1B3A 0 3px, transparent 3px 6px, #1E1B3A 6px 7px, transparent 7px 11px, #1E1B3A 11px 15px, transparent 15px 18px);
+    }
+
+    .summary-stack { display: flex; flex-direction: column; gap: 16px; }
+    .metric-tile {
+      border-radius: 26px; padding: 22px 24px;
+      box-shadow: var(--clay-shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+    .metric-val { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; margin: 6px 0 4px; }
+    .metric-desc { font-size: 14.5px; color: var(--ink-soft); }
+
+    /* ============================================================
+       MONTHLY CASHFLOW (Desktop Vertical Bars -> Mobile Pure Vertical List!)
+       ============================================================ */
+    .monthly-desktop {
+      display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 20px; align-items: stretch;
+    }
+    .desk-bars {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px;
+      align-items: stretch; height: 250px; padding: 12px 4px 8px;
+      border-bottom: 1.5px solid var(--line);
+    }
+    .d-col {
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      height: 100%; gap: 7px; cursor: pointer; padding: 6px 3px; border-radius: 14px;
-      border: 1.5px solid transparent; background: transparent; font-family: inherit;
-      appearance: none; -webkit-appearance: none;
-      transition: background 0.2s, border-color 0.2s;
+      gap: 8px; padding: 6px 2px; border-radius: 16px;
+      border: none; background: transparent; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
     }
-    .m-col:hover, .m-col.active { background: var(--cream-2); border-color: var(--border); }
-    .m-bars {
-      display: flex; align-items: flex-end; gap: 5px; height: 188px; width: 100%; justify-content: center;
+    .d-col:hover, .d-col.active { background: var(--lavender-soft); }
+    .d-pair { display: flex; align-items: flex-end; gap: 4px; height: 184px; }
+    .d-bar {
+      width: 13px; border-radius: 99px; min-height: 6px;
+      transition: height 0.55s var(--spring);
     }
-    .m-bar {
-      width: 15px; border-radius: 8px 8px 3px 3px; border: 1.8px solid var(--border);
-      transition: height 0.6s var(--spring), transform 0.2s;
-      min-height: 4px;
+    .d-bar.in { background: linear-gradient(180deg, #34D399, #16B37C); }
+    .d-bar.out { background: linear-gradient(180deg, #FF83A8, #FF5E99); }
+    .d-lbl { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink-soft);
     }
-    .m-bar.in { background: var(--lime); }
-    .m-bar.out { background: var(--coral); }
-    .m-col.active .m-bar { transform: scaleX(1.1); }
-    .m-lbl { font-size: 11.5px; font-weight: 800; color: var(--ink); }
-    .mobile-scroll-hint {
-      display: none; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px;
-    }
-    .legend-row { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 14px; font-size: 12.5px; font-weight: 700; align-items: center; }
-    .lg-item { display: inline-flex; align-items: center; gap: 7px; }
-    .lg-dot { width: 13px; height: 13px; border-radius: 4px; border: 1.8px solid var(--border); }
+    .dot { width: 12px; height: 12px; border-radius: 999px; display: inline-block; }
 
-    .month-inspector {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      background: linear-gradient(160deg, #FFFDF5 0%, #F4F1FF 100%);
+    /* Mobile-only Pure Scroll-Down Monthly List */
+    .monthly-mobile { display: none; flex-direction: column; gap: 10px; }
+    .mm-card {
+      background: #fff; border-radius: 22px; padding: 16px 18px;
+      border: 1.5px solid var(--line); box-shadow: 0 6px 18px rgba(38, 30, 88, 0.05);
+      cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
     }
+    .mm-card.open { border-color: var(--sky); background: #FCFDFE; }
+    .mm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mm-bars { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .mm-bar-row { display: grid; grid-template-columns: 62px 1fr auto; gap: 8px; align-items: center; font-size: 13.5px; }
+    .mm-track { height: 10px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
+    .mm-fill { height: 100%; border-radius: 99px; transition: width 0.55s var(--spring); }
+    .mm-story {
+      display: none; margin-top: 12px; padding-top: 12px;
+      border-top: 1.5px dashed var(--line); font-size: 14px; color: var(--ink-soft);
+    }
+    .mm-card.open .mm-story { display: block; }
 
-    /* Dept Spending */
-    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .bar-list { display: flex; flex-direction: column; gap: 12px; }
-    .bar-row {
-      padding: 13px 14px; border-radius: 16px; border: 1.8px solid rgba(20,20,22,0.14);
-      background: var(--cream);
-      transition: all 0.25s var(--spring);
+    /* ============================================================
+       DEPARTMENT SPENDING & KAS LISTS
+       ============================================================ */
+    .spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .list-stack { display: flex; flex-direction: column; gap: 12px; }
+    .prog-item {
+      background: var(--canvas); border-radius: 20px; padding: 16px 18px;
+      border: 1.5px solid rgba(30, 27, 58, 0.05);
     }
-    .bar-row:hover {
-      border-color: var(--border); background: var(--paper); transform: translateX(3px);
-      box-shadow: 0 3px 0 var(--border);
+    .prog-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: 6px 12px; margin-bottom: 9px;
     }
-    .bar-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .bar-track {
-      height: 14px; background: #E6E3D7; border-radius: 999px; overflow: hidden;
-      border: 1.5px solid var(--border); position: relative;
+    .prog-track {
+      height: 12px; border-radius: 99px; background: #EAE6F7; overflow: hidden; position: relative;
     }
-    .bar-fill {
-      height: 100%; border-radius: 999px;
-      transition: width 0.7s var(--spring);
+    .prog-fill { height: 100%; border-radius: 99px; transition: width 0.65s var(--spring); }
+    .prog-tu {
+      position: absolute; inset: 0 auto 0 0; border-radius: 99px;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.42) 0 6px, transparent 6px 12px);
+      border-right: 2px solid var(--ink);
     }
-    .bar-fill-tu {
-      position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px;
-      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.28), rgba(255,255,255,0.28) 6px, transparent 6px, transparent 12px);
-      pointer-events: none;
-    }
+    .prog-note { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
 
-    /* MVP Talangan Podium */
-    .podium-grid {
+    /* ============================================================
+       TOP 3 DANA TALANGAN (Single Clean Podium, Equal Treatment)
+       ============================================================ */
+    .podium-3 {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch;
-      margin-top: 10px;
     }
-    .podium-card {
-      border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 22px 20px;
-      box-shadow: 0 7px 0 var(--border); position: relative; overflow: hidden; min-width: 0;
-      display: flex; flex-direction: column; justify-content: flex-start;
-      transition: transform 0.35s var(--spring);
+    .mvp-card {
+      border-radius: 28px; padding: 24px 22px;
+      box-shadow: var(--clay-shadow); border: 1.5px solid rgba(255, 255, 255, 0.9);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.3s var(--spring);
     }
-    .podium-card:hover { transform: translateY(-5px) rotate(-0.4deg); }
-    .podium-1 { background: linear-gradient(160deg, #FFE566 0%, #FFF6C8 100%); order: 2; }
-    .podium-2 { background: linear-gradient(160deg, #E8EEFF 0%, #FFFFFF 100%); order: 1; }
-    .podium-3 { background: linear-gradient(160deg, #FFEAE4 0%, #FFFFFF 100%); order: 3; }
-    .rank-badge { font-size: 30px; line-height: 1; display: inline-block; }
-    .mvp-amt { font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 800; margin: 10px 0 4px; }
-    .shoutout-strip {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+    .mvp-card:hover { transform: translateY(-5px); }
+    .mvp-1 { background: linear-gradient(160deg, #FFF8D6 0%, #FFFFFF 100%); }
+    .mvp-2 { background: linear-gradient(160deg, #EDF1FF 0%, #FFFFFF 100%); }
+    .mvp-3 { background: linear-gradient(160deg, #FFF0F6 0%, #FFFFFF 100%); }
+    .mvp-amt { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 800; color: var(--ink); margin-top: 4px; }
+    .shout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+
+    /* ============================================================
+       KAS COMPLIANCE + CHAT-BUBBLE CALLOUTS (Studio Mallow Signature!)
+       ============================================================ */
+    .kas-layout { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 20px; align-items: start; }
+    .chat-stack { display: flex; flex-direction: column; gap: 14px; }
+    .chat-bubble {
+      border-radius: 26px 26px 26px 8px; padding: 20px 22px;
+      box-shadow: var(--clay-shadow);
+    }
+    .chat-bubble.right { border-radius: 26px 26px 8px 26px; }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      background: #fff; color: var(--ink);
+      box-shadow: 0 2px 8px rgba(30, 27, 58, 0.06);
     }
 
-    /* Kas Compliance */
-    .kas-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 18px; }
-    .speedrun-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
-    /* GoPay Donut + 2027 Projection Simulator */
-    .proj-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; }
-    .donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 14px; }
-    .donut-svg { width: 188px; height: 188px; flex-shrink: 0; }
-    .range-input {
-      width: 100%; accent-color: var(--lime); cursor: pointer; height: 10px;
+    /* ============================================================
+       GOPAY QRIS DONUT
+       ============================================================ */
+    .qris-grid { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+    .donut-svg { width: 210px; height: 210px; display: block; margin: 0 auto; }
+    .qris-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .q-row {
+      background: var(--canvas); border-radius: 18px; padding: 13px 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    /* WRAPPED STORY MODAL */
-    .story-overlay {
+    /* ============================================================
+       STUDIO MALLOW TOY KEYBOARD FOOTER
+       ============================================================ */
+    .kb-footer {
+      margin-top: 64px;
+      background: linear-gradient(160deg, #F0ECFC 0%, #E9EFFD 100%);
+      border-radius: 34px; padding: 28px 24px;
+      box-shadow: var(--clay-shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+    }
+    .kb-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+    }
+    .keycap {
+      flex: 1 1 120px;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(30, 27, 58, 0.08);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit; font-size: 14.5px; font-weight: 800;
+      text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 5px 0 #D6D0EB, 0 8px 16px rgba(38, 30, 88, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .keycap:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #D6D0EB, 0 12px 20px rgba(38, 30, 88, 0.1); }
+    .keycap:active { transform: translateY(3px); box-shadow: 0 2px 0 #D6D0EB; }
+    .keycap-recap {
+      background: linear-gradient(180deg, #6780FF 0%, #4862EE 100%);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 5px 0 #3146B8, 0 10px 22px rgba(72, 98, 238, 0.28);
+    }
+    .keycap-recap:hover { box-shadow: 0 7px 0 #3146B8, 0 14px 26px rgba(72, 98, 238, 0.34); }
+    .keycap-recap:active { transform: translateY(3px); box-shadow: 0 2px 0 #3146B8; }
+
+    /* ============================================================
+       RECAP MODAL (7 SLIDES)
+       ============================================================ */
+    .recap-overlay {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(12, 12, 16, 0.88); backdrop-filter: blur(12px);
+      background: rgba(24, 21, 48, 0.72); backdrop-filter: blur(14px);
       display: none; place-items: center; padding: 14px;
     }
-    .story-overlay.open { display: grid; animation: fadeIn 0.25s ease; }
+    .recap-overlay.open { display: grid; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .story-phone {
-      width: 100%; max-width: 430px; min-height: min(600px, 86dvh); max-height: 92dvh;
-      border-radius: 30px; border: 3px solid #fff; overflow: hidden;
-      position: relative; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 18px 20px 20px; color: var(--ink);
-      box-shadow: 0 30px 90px rgba(0,0,0,0.55);
-      transition: background 0.45s var(--smooth);
+    .recap-deck {
+      width: 100%; max-width: 430px; min-height: min(580px, 86dvh); max-height: 92dvh;
+      border-radius: 34px; padding: 20px 22px 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: 0 28px 80px rgba(15, 12, 40, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: background 0.4s var(--smooth);
     }
-    .story-bars { display: flex; gap: 5px; }
-    .story-bar { flex: 1; height: 4px; border-radius: 99px; background: rgba(0,0,0,0.18); overflow: hidden; }
-    .story-bar.done { background: currentColor; }
-    .story-top-row {
-      display: flex; align-items: center; justify-content: space-between; margin-top: 10px;
+    .recap-bars { display: flex; gap: 6px; }
+    .recap-bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(30, 27, 58, 0.14); }
+    .recap-bar.done { background: currentColor; }
+    .recap-body { margin: auto 0; overflow-y: auto; padding: 8px 0; }
+    @keyframes slidePop { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .recap-anim { animation: slidePop 0.38s var(--spring); }
+    .recap-nav { display: flex; gap: 10px; }
+    .recap-btn {
+      flex: 1; min-height: 46px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 15px; cursor: pointer;
+      border: 1.5px solid rgba(30, 27, 58, 0.15);
+      background: rgba(255, 255, 255, 0.72); color: var(--ink);
     }
-    .story-close {
-      width: 38px; height: 38px;
-      border-radius: 999px; border: 2px solid currentColor; background: rgba(255,255,255,0.22);
-      color: inherit; font-weight: 800; font-size: 16px; cursor: pointer; flex-shrink: 0;
-    }
-    .story-body {
-      margin: auto 0; padding: 12px 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      animation: slideUp 0.45s var(--spring);
-    }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .story-nav { display: flex; justify-content: space-between; gap: 10px; padding-top: 10px; }
-    .story-btn {
-      flex: 1; min-height: 46px; padding: 11px 14px; border-radius: 999px; border: 2px solid currentColor;
-      background: rgba(255,255,255,0.22); color: inherit; font-weight: 800; font-size: 14px;
-      cursor: pointer; backdrop-filter: blur(6px);
-    }
-    .story-btn.solid { background: var(--ink); color: var(--lime); border-color: var(--ink); }
-
-    /* Footer */
-    .footer {
-      margin-top: 56px; padding-top: 24px; border-top: 2px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-      font-size: 13px; color: var(--ink-soft); font-weight: 600;
-    }
+    .recap-btn.next { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
 
-    /* Tablet & Mobile Responsive */
+    /* ============================================================
+       RESPONSIVE MOBILE-FIRST (PURE SCROLL-DOWN, ZERO ZOOM, ZERO PAN)
+       ============================================================ */
     @media (max-width: 960px) {
-      .hero-grid, .monthly-layout, .split-2, .kas-grid, .proj-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .podium-grid { grid-template-columns: 1fr; }
-      .podium-1, .podium-2, .podium-3 { order: unset; }
+      .hero-grid, .receipt-layout, .kas-layout, .spot-grid, .podium-3 { grid-template-columns: 1fr; }
+      .qris-grid { grid-template-columns: 1fr; }
+      .qris-legend { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .mobile-subnav { display: flex; }
-      .mobile-scroll-hint { display: block; }
-      section[id] { scroll-margin-top: 124px; }
+      .monthly-desktop { display: none; }
+      .monthly-mobile { display: flex; }
+      .shout-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .nav { padding: 0 10px; top: 8px; }
-      .nav-inner { padding: 6px 8px 6px 12px; }
-      .brand-text { font-size: 13px; }
-      .nav-cta { padding: 7px 12px; font-size: 12px; }
-      .container { padding: 20px 12px 56px; }
-      .card, .card-dark { padding: 18px 16px; border-radius: 22px; box-shadow: 0 5px 0 var(--border); }
-      .card-dark { box-shadow: 0 6px 0 var(--cobalt); }
-      .big-rp { font-size: clamp(1.5rem, 7vw, 2.1rem); }
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .btn-primary, .btn-secondary { width: 100%; }
-      .kpi-grid, .shoutout-strip { grid-template-columns: 1fr; }
-      .mini-stat-row { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .mini-dark-box { padding: 10px 11px; }
-      .mini-dark-val { font-size: 14px; }
-      .seg { width: 100%; justify-content: space-between; }
-      .seg button { flex: 1; text-align: center; padding: 8px 10px; font-size: 12px; }
-      .donut-wrap { flex-direction: column; align-items: center; }
-      .donut-svg { width: 176px; height: 176px; }
-      #gopayLegend { width: 100%; min-width: 0 !important; }
-      .story-phone { border-radius: 24px; padding: 16px 16px 18px; }
-      .footer { flex-direction: column; align-items: flex-start; }
-      .footer .btn-secondary { width: 100%; }
+    @media (max-width: 560px) {
+      .nav { padding: 0 12px; top: 8px; }
+      .container { padding: 20px 14px 48px; }
+      .clay, .receipt-paper, .kb-footer { padding: 20px 18px; border-radius: 26px; }
+      .hero-h1 { font-size: 2.35rem; }
+      .hero-cta-row { flex-direction: column; }
+      .hero-cta-row .btn-clay { width: 100%; }
+      .pill-switch { width: 100%; }
+      .pill-switch button { flex: 1; padding: 9px 10px; font-size: 13.5px; }
+      .bubble-grid { gap: 9px; }
+      .bubble { min-height: 74px; border-radius: 18px; }
+      .b-num { font-size: 13.5px; }
+      .r-row { font-size: 14px; }
+      .keycap { flex: 1 1 calc(50% - 6px); }
     }
   </style>
 </head>
 <body>
   <canvas id="confetti"></canvas>
-  <div class="ambient-wrap">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
 
-  <!-- Sticky Navigation -->
-  <nav class="nav">
-    <div class="nav-inner">
+  <!-- Minimal Floating Pill Header -->
+  <header class="nav">
+    <div class="nav-bar">
       <a href="#top" class="brand">
-        <span class="brand-dot font-display">IT</span>
-        <span class="brand-text font-display">HMIT '26 WRAPPED</span>
+        <span class="brand-mallow font-mallow">IT</span>
+        <span class="brand-name">HMIT '26 Wrapped</span>
       </a>
-      <div class="nav-links">
-        <a href="#monthly">Bulanan</a>
-        <a href="#departments">Departemen</a>
-        <a href="#mvp">Dana Talangan</a>
-        <a href="#kas">Kas Wajib</a>
-        <a href="#projection">Kas 2027</a>
-      </div>
-      <button class="nav-cta" id="openStoryTop">▶ Play Story</button>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#struk">Struk 2027</a>
+        <a href="#bulanan">Bulanan</a>
+        <a href="#departemen">Departemen</a>
+        <a href="#talangan">Talangan</a>
+        <a href="#kas">Kas</a>
+        <a href="#qris">QRIS</a>
+      </nav>
+      <button class="btn-clay btn-primary nav-recap" id="openRecapTop">▶ Recap</button>
     </div>
-    <div class="mobile-subnav" aria-label="Quick navigation">
-      <a href="#monthly">Bulanan</a>
-      <a href="#departments">Departemen</a>
-      <a href="#mvp">Dana Talangan</a>
-      <a href="#kas">Kas Wajib</a>
-      <a href="#projection">Kas 2027</a>
-    </div>
-  </nav>
-
-  <!-- Kinetic Marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>✦ HMIT ITS RANGKAI ASA 2026/2027 FINANCIAL WRAPPED</span>
-      <span>✦ SALDO AKHIR KAS HMIT Rp10.947.749</span>
-      <span>✦ Rp154,83 JT TOTAL PERPUTARAN DANA</span>
-      <span>✦ KWU SUDAH SETOR Rp1.334.000 + PERKIRAAN Rp3,3 JT JAKET</span>
-      <span>✦ 81 KEGIATAN &amp; 46 LAPORAN BIAYA (SPJ) TERVERIFIKASI</span>
-      <span>✦ SEMUA 68 PENGAJUAN DANA 100% LUNAS</span>
-      <span>✦ HMIT ITS RANGKAI ASA 2026/2027 FINANCIAL WRAPPED</span>
-      <span>✦ SALDO AKHIR KAS HMIT Rp10.947.749</span>
-      <span>✦ Rp154,83 JT TOTAL PERPUTARAN DANA</span>
-      <span>✦ KWU SUDAH SETOR Rp1.334.000 + PERKIRAAN Rp3,3 JT JAKET</span>
-      <span>✦ 81 KEGIATAN &amp; 46 LAPORAN BIAYA (SPJ) TERVERIFIKASI</span>
-      <span>✦ SEMUA 68 PENGAJUAN DANA 100% LUNAS</span>
-    </div>
-  </div>
+  </header>
 
   <main id="top" class="container">
-    <!-- HERO BENTO (immediately visible above the fold) -->
+
+    <!-- HERO: MARSHMALLOW WELCOME + INTERACTIVE BUBBLE WRAP -->
     <section class="hero-grid">
-      <div class="card hero-left">
+      <div class="clay hero-left">
         <div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <span class="pill pill-lime">✨ Laporan Keuangan Tahunan · 19 Des 2026</span>
-            <span class="pill pill-lavender">Kabinet Rangkai Asa 26/27</span>
-          </div>
-          <h1 class="hero-title font-display">
-            The Receipts<br />
-            <span class="hl">Don't Lie.</span><br />
-            HMIT <span class="hl2">Wrapped.</span>
+          <span class="tag tag-lemon">✨ Kabinet Rangkai Asa · 19 Des 2026</span>
+          <h1 class="hero-h1 font-mallow">
+            HMIT 2026<br /><span class="pop-word">Wrapped.</span>
           </h1>
-          <p class="hero-sub" style="margin-top:14px;">
-            Satu tahun penuh acara, dana talangan, iuran kas bulanan via QRIS, hasil usaha KWU, dan penggantian dana dari kampus: semuanya sudah dirangkum terbuka. <strong>No drama, pure transparency.</strong>
-          </p>
-        </div>
-        <div class="hero-actions">
-          <button class="btn-primary" id="openStoryHero">▶ Buka Story Interaktif (7 Slide)</button>
-          <a href="#monthly" class="btn-secondary">Lihat Rekap Lengkap ↓</a>
-        </div>
-      </div>
-
-      <div class="card-dark hero-right">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="pill pill-lime" style="color:var(--ink);">🏦 Saldo Akhir Kas HMIT</span>
-            <span class="font-mono" style="font-size:12px; color:#A6A6B5;">19 DES 2026</span>
-          </div>
-          <div class="big-rp font-mono" data-count="10947749">Rp10.947.749</div>
-          <p style="font-size:13px; color:#C4C4D4;">
-            Total uang kas HMIT yang tersedia di rekening dan pembukuan saat ini, setelah <strong>100% seluruh 68 pengajuan reimburse dan 5 peminjaman dana kegiatan lunas terbayar</strong>.
+          <p class="hero-lead">
+            Rangkuman terbuka satu tahun penuh keuangan HMIT ITS: arus kas bulanan, biaya acara tiap departemen, iuran kas wajib, hasil usaha KWU, dan dana warisan untuk periode 2027.
           </p>
         </div>
 
-        <div class="mini-stat-row">
-          <div class="mini-dark-box">
-            <div class="mini-dark-label">Status Saldo</div>
-            <div class="mini-dark-val font-mono" style="color:#fff;">Tersinkron ✓</div>
-          </div>
-          <div class="mini-dark-box">
-            <div class="mini-dark-label">Status Pengajuan</div>
-            <div class="mini-dark-val font-mono" style="color:var(--mint);">100% Lunas</div>
-          </div>
-          <div class="mini-dark-box">
-            <div class="mini-dark-label">Setoran KWU 2026</div>
-            <div class="mini-dark-val font-mono" style="color:var(--butter);">Rp1.334.000</div>
-          </div>
-          <div class="mini-dark-box">
-            <div class="mini-dark-label">Estimasi Awal 2027</div>
-            <div class="mini-dark-val font-mono" style="color:var(--lime);">Rp14,25 Jt+</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 KPI STRIP (immediately visible) -->
-    <section class="kpi-grid">
-      <div class="kpi-card" style="background:#FFFDF0;">
-        <span class="pill pill-butter" style="width:fit-content;">💸 Total Perputaran Uang</span>
-        <div class="kpi-val font-mono">Rp154,83 Jt</div>
-        <div class="kpi-sub">Gabungan seluruh uang masuk (Rp82,98 Jt) dan keluar (Rp71,86 Jt) selama Maret-Desember 2026</div>
-      </div>
-      <div class="kpi-card" style="background:#F2F6FF;">
-        <span class="pill pill-cobalt" style="width:fit-content;">🏛️ Dana Cair dari TU Kampus</span>
-        <div class="kpi-val font-mono">Rp28,16 Jt</div>
-        <div class="kpi-sub">Total penggantian biaya kegiatan dari birokrasi kampus (menutup <strong>65,9%</strong> biaya kegiatan HMIT!)</div>
-      </div>
-      <div class="kpi-card" style="background:#F4FDE5;">
-        <span class="pill pill-lime" style="width:fit-content;">🪙 Kas Bulanan Terkumpul</span>
-        <div class="kpi-val font-mono">Rp10,11 Jt</div>
-        <div class="kpi-sub">73,8% dari target iuran 83 pengurus (Rp15rb/bulan) · <strong>25 orang sudah lunas 11 bulan penuh!</strong></div>
-      </div>
-      <div class="kpi-card" style="background:#FFF3F0;">
-        <span class="pill pill-coral" style="width:fit-content;">📋 Cakupan Audit 2026</span>
-        <div class="kpi-val font-mono">81 Kegiatan</div>
-        <div class="kpi-sub">Seluruh 46 laporan biaya (SPJ), 156 transaksi QRIS GoPay, dan 266 form kas telah diverifikasi</div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: MONTHLY CASHFLOW -->
-    <section id="monthly" class="reveal">
-      <div class="sec-head">
-        <div>
-          <span class="pill pill-coral">01 · Monthly Cashflow Rollercoaster</span>
-          <h2 class="sec-title font-display">Pemasukan &amp; Pengeluaran per Bulan</h2>
-          <p class="sec-desc">Ketuk bulan mana saja untuk melihat cerita di balik angkanya. Mode <strong>Kegiatan HMIT Saja</strong> mengecualikan dana titipan sementara (kas ARA Rp22,74 Jt &amp; dana bus Benchmark UGM Rp6,4 Jt) agar belanja acara HMIT lebih jelas.</p>
-        </div>
-        <div class="seg" id="monthlyMode">
-          <button class="active" data-mode="ops">Kegiatan HMIT Saja</button>
-          <button data-mode="total">Semua Aliran Dana</button>
-        </div>
-      </div>
-
-      <div class="monthly-layout">
-        <div class="card">
-          <div class="mobile-scroll-hint">← Geser grafik &amp; ketuk bulan untuk detail →</div>
-          <div class="chart-scroll">
-            <div class="chart-stage" id="monthlyChart"></div>
-          </div>
-          <div class="legend-row">
-            <span class="lg-item"><span class="lg-dot" style="background:var(--lime);"></span> Uang Masuk</span>
-            <span class="lg-item"><span class="lg-dot" style="background:var(--coral);"></span> Uang Keluar</span>
-            <span style="margin-left:auto; color:var(--ink-muted);" id="monthlyTotalNote">Total Pengeluaran Kegiatan: Rp42.712.160</span>
-          </div>
-        </div>
-
-        <div class="card month-inspector" id="monthInspector">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: DEPARTMENT SPENDING -->
-    <section id="departments" class="reveal">
-      <div class="sec-head">
-        <div>
-          <span class="pill pill-cobalt">02 · Department Spending Arena</span>
-          <h2 class="sec-title font-display">Departemen Paling Aktif vs Paling Hemat</h2>
-          <p class="sec-desc">Perbandingan dana kegiatan yang dicairkan dari kas HMIT untuk seluruh <strong>8 departemen</strong> (termasuk BPH &amp; KWU), lengkap dengan porsi dana yang berhasil diganti oleh TU kampus.</p>
-        </div>
-        <div class="seg" id="deptMode">
-          <button class="active" data-mode="bruto">Total Dana dari Kas</button>
-          <button data-mode="tu">Bandingkan Penggantian TU</button>
-        </div>
-      </div>
-
-      <div class="split-2" style="margin-bottom:18px;">
-        <div class="card card-hover" style="background:linear-gradient(145deg,#FFF0EC 0%,#FFFFFF 100%);">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="pill pill-coral">🔥 Pengeluaran Terbanyak #1</span>
-            <span class="font-mono" style="font-weight:800; font-size:13px;">50,1% DARI TOTAL</span>
-          </div>
-          <h3 class="font-display" style="font-size:1.95rem; font-weight:800; margin-top:10px;">DAGRI</h3>
-          <div class="font-mono" style="font-size:1.65rem; font-weight:800; color:var(--coral);">Rp21.395.645</div>
-          <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">
-            Total 28 pengajuan (Rp13,79 Jt reimburse + Rp7,61 Jt peminjaman kas) untuk acara besar seperti <strong>ITFest, Wisuda 133 &amp; 134, AtlIT bulanan, Trinity, dan DinamIT</strong>. Kabar baiknya, <strong>Rp11,80 Jt+</strong> berhasil diganti balik oleh TU kampus!
-          </p>
-        </div>
-
-        <div class="card card-hover" style="background:linear-gradient(145deg,#F2FDE0 0%,#FFFFFF 100%);">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="pill pill-lime">💎 Paling Hemat &amp; Penyetor Cuan #8</span>
-            <span class="font-mono" style="font-weight:800; font-size:12.5px; color:var(--lime-deep);">+Rp4,63 JT TOTAL!</span>
-          </div>
-          <h3 class="font-display" style="font-size:1.95rem; font-weight:800; margin-top:10px;">KWU</h3>
-          <div class="font-mono" style="font-size:1.65rem; font-weight:800; color:var(--lime-deep);">Rp0 <span style="font-size:13.5px; font-weight:700;">(0 Pengajuan Dana!)</span></div>
-          <p style="font-size:13.5px; color:var(--ink-soft); margin-top:6px;">
-            Tidak pernah menarik sepeser pun dari kas HMIT sepanjang 2026! Justru <strong>sudah menyetor Rp1.334.000</strong> ke kas HMIT dari bagi hasil penjualan unit usaha, dan akan menyusul <strong>+Rp3.300.000</strong> bagi hasil Jaket Himpunan pada Januari 2027 (total kontribusi <strong>Rp4.634.000</strong>!). <em>Respect!</em>
-          </p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="bar-list" id="deptSpendingList"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: TOP 3 MVP TALANGAN -->
-    <section id="mvp" class="reveal">
-      <div class="sec-head">
-        <div>
-          <span class="pill pill-butter">03 · Event Lifesavers · Hall of Fame 💸</span>
-          <h2 class="sec-title font-display">Top 3 Penopang Dana Talangan Event</h2>
-          <p class="sec-desc">Apresiasi buat para pengurus yang paling banyak membantu menalangi biaya kegiatan terlebih dahulu sebelum diganti oleh kas HMIT! Pilih <strong>Semua Pengajuan</strong> (termasuk sekretaris departemen) atau <strong>Talangan Pribadi</strong> (di luar sekretaris departemen).</p>
-        </div>
-        <div class="seg" id="mvpMode">
-          <button class="active" data-mode="overall">🏆 Semua Pengajuan</button>
-          <button data-mode="solo">⚡ Talangan Pribadi</button>
-        </div>
-      </div>
-
-      <div class="podium-grid" id="mvpPodium"></div>
-
-      <div class="shoutout-strip">
-        <div class="card card-hover" style="padding:18px; background:var(--lavender-soft); display:flex; align-items:flex-start; gap:13px;">
-          <div style="font-size:26px; line-height:1;">🎪</div>
+        <div class="hero-balance">
           <div>
-            <div style="font-weight:800; font-size:14px;">Apresiasi Khusus · Peminjaman Dana: <span style="color:var(--cobalt);">Erlinda Annisa Zahra</span></div>
-            <div style="font-size:13px; color:var(--ink-soft); margin-top:2px;">Menjadi penanggung jawab peminjaman kas sebesar <strong>Rp6.130.000</strong> untuk vendor Sound &amp; Lighting serta Red Carpet ITFest.</div>
+            <div class="balance-label">Saldo Akhir Kas HMIT (Semua Pengajuan 100% Lunas)</div>
+            <div class="balance-val font-mono" data-count="10947749">Rp10.947.749</div>
           </div>
+          <span class="tag tag-mint">Tersinkron ✓</span>
         </div>
-        <div class="card card-hover" style="padding:18px; background:#FFFDF0; display:flex; align-items:flex-start; gap:13px;">
-          <div style="font-size:26px; line-height:1;">🖨️</div>
+
+        <div class="hero-cta-row">
+          <button class="btn-clay btn-primary" id="openRecapHero">▶ Recap</button>
+          <a href="#struk" class="btn-clay btn-soft">Lihat Struk Kas ↓</a>
+        </div>
+      </div>
+
+      <!-- Studio Mallow Interactive Bubble-Wrap -->
+      <div class="clay bubble-card">
+        <div class="bubble-head">
           <div>
-            <div style="font-weight:800; font-size:14px;">Paling Sering Mengajukan: <span style="color:var(--coral);">Nadia Kirana Afifah (BPH)</span></div>
-            <div style="font-size:13px; color:var(--ink-soft); margin-top:2px;">Mengajukan penggantian biaya print Proposal &amp; LPJ sebanyak <strong>10 kali</strong> sepanjang periode (total Rp776.638). <em>The true admin warrior!</em></div>
+            <span class="tag tag-pink">🫧 Pencet Gelembungnya!</span>
+            <h2 style="font-size:19px; font-weight:800; margin-top:8px;">Fakta Cepat HMIT 2026</h2>
+          </div>
+          <span class="font-mono" id="popCounter" style="font-size:13.5px; font-weight:700; color:var(--ink-soft);">0/9 pop</span>
+        </div>
+
+        <div class="bubble-grid" id="bubbleGrid"></div>
+
+        <div class="bubble-foot">
+          <span>Ketuk untuk lihat angka kunci</span>
+          <div style="display:flex; gap:6px;">
+            <button class="micro-btn" id="popAllBtn">Buka Semua</button>
+            <button class="micro-btn" id="resetBubbleBtn">Reset</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: KAS BULANAN COMPLIANCE -->
-    <section id="kas" class="reveal">
+    <!-- SECTION 1: STUDIO MALLOW RECEIPT STATS & 2027 LEGACY -->
+    <section id="struk" class="sec">
       <div class="sec-head">
         <div>
-          <span class="pill pill-lime">04 · Kas Bulanan Leaderboard</span>
-          <h2 class="sec-title font-display">Departemen Paling Rajin Bayar Kas</h2>
-          <p class="sec-desc">Dihitung dari iuran kas wajib Rp15.000/bulan selama 11 bulan (Maret 2026 - Januari 2027) untuk seluruh <strong>83 pengurus HMIT (termasuk BPH)</strong>. Target penuh: Rp13.695.000.</p>
-        </div>
-        <div class="seg" id="kasSort">
-          <button class="active" data-sort="pct">% Kepatuhan</button>
-          <button data-sort="rp">Total Rupiah</button>
-          <button data-sort="lunas">Lunas 11 Bulan</button>
+          <span class="tag tag-sky">01 · Struk Keuangan &amp; Proyeksi 2027</span>
+          <h2 class="sec-title font-mallow">Struk Kas HMIT 2026</h2>
+          <p class="sec-desc">Ringkasan posisi kas saat ini hingga perkiraan total dana yang akan diserahkan ke kepengurusan 2027/2028.</p>
         </div>
       </div>
 
-      <div class="kas-grid">
-        <div class="card">
-          <div class="bar-list" id="kasList"></div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:18px;">
-          <div class="card-dark" style="box-shadow:0 7px 0 var(--lime);">
-            <span class="pill pill-lime" style="color:var(--ink);">🏆 #1 Departemen Paling Disiplin</span>
-            <h3 class="font-display" style="font-size:2rem; font-weight:800; margin-top:10px; color:#fff;">BPH · 93.5%</h3>
-            <p style="font-size:13.5px; color:#C4C4D4; margin-top:4px;">
-              <em>"Lead by example!"</em> Rata-rata <strong>10,29 dari 11 bulan</strong> sudah dibayar (Rp1.080.000 / Rp1.155.000), <strong>5 dari 7 anggota lunas penuh</strong>, dan hanya <strong>1x kena denda</strong>! Disusul ketat oleh <strong>Ristek (89,8%)</strong> dan <strong>Adkesma (85,5% · terbanyak yang lunas penuh: 7/10 orang!)</strong>.
-            </p>
+      <div class="receipt-layout">
+        <div class="receipt-paper">
+          <div class="receipt-top">
+            <div class="font-mallow" style="font-size:22px; color:var(--ink);">STRUK KAS HMIT ITS</div>
+            <div class="font-mono" style="font-size:13px; color:var(--ink-muted); margin-top:2px;">PERIODE MARET - DESEMBER 2026</div>
           </div>
 
-          <div class="card" style="background:linear-gradient(155deg,#FFFDF0 0%,#F4FBE4 100%);">
-            <span class="pill pill-butter">⚡ Speedrun Lunas Squad</span>
-            <h4 class="font-display" style="font-size:1.25rem; font-weight:800; margin-top:10px;">Langsung Lunas 1 Tahun di Awal April!</h4>
-            <p style="font-size:13px; color:var(--ink-soft); margin-top:4px;">
-              5 pengurus anti-ribet yang langsung melunasi kas penuh 1 periode (Maret-Januari) sejak minggu pertama form pembayaran dibuka:
-            </p>
-            <div class="speedrun-chips">
-              <span class="pill pill-lime">🥇 Salsa Bil Ulla (PSDM · 6 Apr)</span>
-              <span class="pill">Syela Zeruya (Adkesma)</span>
-              <span class="pill">Wira Samudra (Adkesma)</span>
-              <span class="pill">Dionisius Marcell (BPH)</span>
-              <span class="pill">Rayhan Agnan (Medfo)</span>
-            </div>
-          </div>
-
-          <div class="card" style="background:var(--coral-soft);">
-            <div style="font-weight:800; font-size:14px;">📌 Sisa Iuran Kas yang Belum Terbayar</div>
-            <div class="font-mono" style="font-size:1.55rem; font-weight:800; color:var(--coral); margin:4px 0;">Rp3.585.000</div>
-            <div style="font-size:12.5px; color:var(--ink-soft);">Total 239 bulan iuran kas yang belum dilunasi dari 83 pengurus (paling banyak tersisa di Medfo 51,5%, KWU 56,8%, dan PSDM 69,4%).</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: GOPAY BREAKDOWN & 2027 PROJECTION -->
-    <section id="projection" class="reveal">
-      <div class="sec-head">
-        <div>
-          <span class="pill pill-lavender">05 · GoPay QRIS &amp; Proyeksi Kas 2027</span>
-          <h2 class="sec-title font-display">Sumber Pemasukan QRIS &amp; Dana Warisan 2027</h2>
-          <p class="sec-desc">Rincian seluruh <strong>156 transaksi masuk lewat QRIS GoPay (19 Juni - 18 Desember 2026)</strong>, plus simulasi perkiraan total dana yang akan diwariskan ke kepengurusan 2027/2028.</p>
-        </div>
-      </div>
-
-      <div class="proj-grid">
-        <div class="card">
-          <span class="pill pill-cobalt">📱 Pemasukan GoPay QRIS · 19 Jun - 18 Des 2026</span>
-          <h3 class="font-display" style="font-size:1.35rem; font-weight:800; margin-top:10px;">Rp39.959.766 <span style="font-size:12px; color:var(--ink-muted); font-weight:600;">(Bersih · potongan QRIS Rp97.437)</span></h3>
-          <div class="donut-wrap">
-            <svg viewBox="0 0 42 42" class="donut-svg" id="gopayDonut"></svg>
-            <div id="gopayLegend" style="flex:1; min-width:190px; display:flex; flex-direction:column; gap:10px;"></div>
-          </div>
-          <div style="margin-top:16px; padding:12px 14px; border-radius:14px; background:var(--cream); border:1.5px dashed var(--border); font-size:12.5px; color:var(--ink-soft);">
-            <strong>Hari Paling Ramai:</strong> 17 Desember 2026, total <strong>Rp17.749.314</strong> masuk dalam sehari (2 kali pencairan penggantian dana dari TU kampus + pembayaran kas).
-          </div>
-        </div>
-
-        <div class="card-dark" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span class="pill pill-lime" style="color:var(--ink);">🚀 Simulasi Dana Warisan 2027</span>
-              <span id="surplusBadge" class="pill pill-butter" style="color:var(--ink);">LEBIH BESAR DARI DANA AWAL!</span>
-            </div>
-            <div class="big-rp font-mono" id="projTotal">Rp14.247.749+</div>
-            <p style="font-size:13px; color:#C4C4D4;" id="projCompare">
-              Lebih tinggi <strong>+Rp831.336 (+6.2%)</strong> dibanding dana kas awal periode Maret 2026 (Rp13.416.413)!
-            </p>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:12px; background:var(--dark-card); padding:16px; border-radius:18px; border:1.5px solid rgba(255,255,255,0.12);">
-            <div style="display:flex; justify-content:space-between; gap:10px; font-size:13px; flex-wrap:wrap;">
-              <span style="color:#C4C4D4;">Saldo Kas HMIT Saat Ini (sudah termasuk setoran KWU Rp1.334.000)</span>
+          <div class="receipt-list">
+            <div class="r-row"><span>Kas Awal Periode (Maret 2026)</span><strong class="font-mono">Rp13.416.413</strong></div>
+            <div class="r-row"><span>Total Uang Masuk (Mar-Des)</span><strong class="font-mono">Rp82.978.016</strong></div>
+            <div class="r-row"><span>Total Uang Keluar (Mar-Des)</span><strong class="font-mono">Rp71.856.641</strong></div>
+            <div class="r-row"><span>Penggantian Dana dari TU Kampus</span><strong class="font-mono">Rp28.157.237</strong></div>
+            <div class="r-row"><span>Iuran Kas Wajib Terkumpul</span><strong class="font-mono">Rp10.110.000</strong></div>
+            <div class="r-row sub-highlight">
+              <span>Saldo Kas Saat Ini (19 Des)*</span>
               <strong class="font-mono">Rp10.947.749</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; gap:10px; font-size:13px; flex-wrap:wrap;">
-              <span style="color:#C4C4D4;">(+) Perkiraan Bagi Hasil Jaket Himpunan KWU (Jan 2027)</span>
-              <strong class="font-mono" style="color:var(--lime);">+Rp3.300.000</strong>
+            <div class="r-row"><span>(+) Estimasi Jaket Himpunan KWU (Jan '27)</span><strong class="font-mono" style="color:var(--mint);">+Rp3.300.000</strong></div>
+            <div class="r-row"><span>(+) Kontribusi Denda Request MEDFO</span><strong class="font-mono" style="color:var(--mint);">+Rp25.000</strong></div>
+          </div>
+
+          <div class="receipt-total">
+            <div class="receipt-grand">
+              <span style="font-size:15px; font-weight:800;">ESTIMASI KAS WARISAN 2027</span>
+              <span class="receipt-grand-num font-mono">Rp14.272.749</span>
             </div>
-            <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:10px;">
-              <div style="display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:8px; flex-wrap:wrap;">
-                <span style="color:#C4C4D4;">(+) Simulasi Bagi Hasil &amp; Denda Request MEDFO (nominal menyusul)</span>
-                <strong class="font-mono" style="color:var(--butter);" id="medfoVal">+Rp0</strong>
-              </div>
-              <input type="range" id="medfoSlider" min="0" max="3000000" step="100000" value="0" class="range-input" />
+            <div style="font-size:14px; color:var(--ink-soft);">
+              Surplus <strong style="color:var(--mint);">+Rp856.336 (+6,4%)</strong> dibanding kas awal Maret 2026!
+            </div>
+            <div style="font-size:13px; color:var(--ink-muted); margin-top:4px;">
+              *Sudah termasuk setoran bagi hasil KWU sebelumnya sebesar Rp1.334.000 dan 100% pelunasan seluruh 68 pengajuan dana.
+            </div>
+            <div class="receipt-barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="summary-stack">
+          <div class="metric-tile" style="background:linear-gradient(145deg, #FFFBEB 0%, #FFFFFF 100%);">
+            <span class="tag tag-lemon">💸 Perputaran Dana</span>
+            <div class="metric-val font-mono">Rp154,83 Jt</div>
+            <p class="metric-desc">Gabungan seluruh uang masuk dan keluar sepanjang 10 bulan untuk menjalankan 81 kegiatan HMIT.</p>
+          </div>
+          <div class="metric-tile" style="background:linear-gradient(145deg, #EDF1FF 0%, #FFFFFF 100%);">
+            <span class="tag tag-sky">🏛️ Dukungan TU Kampus</span>
+            <div class="metric-val font-mono" style="color:#2D46C9;">65,9% Biaya Acara</div>
+            <p class="metric-desc">Dana penggantian dari birokrasi/TU kampus sebesar Rp28,16 Jt berhasil menutup mayoritas belanja kegiatan HMIT.</p>
+          </div>
+          <div class="metric-tile" style="background:linear-gradient(145deg, #EAFBF4 0%, #FFFFFF 100%);">
+            <span class="tag tag-mint">🛍️ Kontribusi Total KWU</span>
+            <div class="metric-val font-mono" style="color:#0B7A54;">Rp4.634.000</div>
+            <p class="metric-desc">Terdiri dari Rp1.334.000 yang sudah disetor ke HMIT sepanjang 2026 ditambah estimasi Rp3.300.000 dari bagi hasil Jaket Himpunan pada Januari 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MONTHLY CASHFLOW (Desktop Bars + Mobile Pure Vertical List) -->
+    <section id="bulanan" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="tag tag-pink">02 · Arus Kas Bulanan</span>
+          <h2 class="sec-title font-mallow">Uang Masuk &amp; Keluar</h2>
+          <p class="sec-desc">Mode <strong>Kegiatan HMIT</strong> menyaring dana titipan sementara (kas ARA Rp22,74 Jt &amp; dana bus Benchmark UGM Rp6,4 Jt) agar pengeluaran acara terlihat akurat.</p>
+        </div>
+        <div class="pill-switch" id="monthlyMode">
+          <button class="active" data-mode="ops">Kegiatan HMIT</button>
+          <button data-mode="total">Semua Dana</button>
+        </div>
+      </div>
+
+      <!-- Desktop Bar Chart + Inspector -->
+      <div class="monthly-desktop">
+        <div class="clay">
+          <div class="desk-bars" id="monthlyDeskChart"></div>
+          <div class="legend">
+            <span style="display:inline-flex; align-items:center; gap:7px;"><span class="dot" style="background:var(--mint);"></span> Masuk</span>
+            <span style="display:inline-flex; align-items:center; gap:7px;"><span class="dot" style="background:var(--pink);"></span> Keluar</span>
+            <span id="monthlyTotalNote" class="font-mono" style="margin-left:auto; font-size:13.5px;">Total Keluar: Rp42.712.160</span>
+          </div>
+        </div>
+        <div class="clay" id="monthDeskInspector" style="background:linear-gradient(160deg, #FFFFFF 0%, #F4F0FF 100%); display:flex; flex-direction:column; justify-content:space-between; gap:16px;"></div>
+      </div>
+
+      <!-- Mobile Pure Vertical Scroll List (Zero Zoom, Zero Horizontal Pan) -->
+      <div class="monthly-mobile" id="monthlyMobileList"></div>
+    </section>
+
+    <!-- SECTION 3: DEPARTMENT SPENDING -->
+    <section id="departemen" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="tag tag-sky">03 · Pengeluaran per Departemen</span>
+          <h2 class="sec-title font-mallow">Aktif vs Hemat</h2>
+          <p class="sec-desc">Perbandingan total dana kegiatan yang cair dari kas HMIT untuk seluruh 8 departemen (termasuk BPH &amp; KWU) beserta porsi yang diganti TU kampus.</p>
+        </div>
+        <div class="pill-switch" id="deptMode">
+          <button class="active" data-mode="kas">Dana Kas</button>
+          <button data-mode="tu">vs TU Kampus</button>
+        </div>
+      </div>
+
+      <div class="spot-grid">
+        <div class="clay clay-lift" style="background:linear-gradient(145deg, #FFF0F6 0%, #FFFFFF 100%);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-pink">🔥 Terbanyak #1</span>
+            <span class="font-mono" style="font-size:13.5px; font-weight:700; color:var(--ink-soft);">50,1% total</span>
+          </div>
+          <h3 class="font-mallow" style="font-size:30px; margin-top:10px;">DAGRI</h3>
+          <div class="font-mono" style="font-size:24px; font-weight:800; color:var(--pink);">Rp21.395.645</div>
+          <p style="font-size:14.5px; color:var(--ink-soft); margin-top:8px;">
+            28 pengajuan untuk acara besar seperti ITFest, Wisuda 133 &amp; 134, AtlIT, Trinity, dan DinamIT. Sebesar <strong>Rp11,80 Jt+</strong> berhasil diganti balik oleh TU kampus.
+          </p>
+        </div>
+
+        <div class="clay clay-lift" style="background:linear-gradient(145deg, #EAFBF4 0%, #FFFFFF 100%);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="tag tag-mint">💎 Paling Hemat #8</span>
+            <span class="font-mono" style="font-size:13.5px; font-weight:700; color:#0B7A54;">+Rp4,63 Jt setor</span>
+          </div>
+          <h3 class="font-mallow" style="font-size:30px; margin-top:10px;">KWU</h3>
+          <div class="font-mono" style="font-size:24px; font-weight:800; color:var(--mint);">Rp0 <span style="font-size:15px; font-weight:700;">(0 pengajuan)</span></div>
+          <p style="font-size:14.5px; color:var(--ink-soft); margin-top:8px;">
+            Tidak mengambil dana kas HMIT sama sekali. Justru sudah menyetor <strong>Rp1.334.000</strong> sepanjang 2026 dan akan menyusul <strong>Rp3.300.000</strong> dari bagi hasil Jaket Himpunan.
+          </p>
+        </div>
+      </div>
+
+      <div class="clay">
+        <div class="list-stack" id="deptList"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TOP 3 PENOPANG DANA TALANGAN (Single Clean Podium, Equal Style) -->
+    <section id="talangan" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="tag tag-lemon">04 · Apresiasi Dana Talangan</span>
+          <h2 class="sec-title font-mallow">Top 3 Penopang Acara</h2>
+          <p class="sec-desc">Terima kasih untuk para pengurus yang paling banyak membantu menalangi biaya kegiatan terlebih dahulu sebelum diganti dari kas HMIT.</p>
+        </div>
+      </div>
+
+      <div class="podium-3" id="mvpGrid"></div>
+
+      <div class="shout-grid">
+        <div class="clay clay-lift" style="padding:20px 22px; background:var(--lavender-soft);">
+          <div style="font-size:15px; font-weight:800;">🎪 Peminjaman Dana: <span style="color:var(--sky);">Erlinda Annisa Zahra</span></div>
+          <p style="font-size:14px; color:var(--ink-soft); margin-top:4px;">Penanggung jawab peminjaman kas sebesar <strong>Rp6.130.000</strong> untuk vendor Sound &amp; Lighting serta Red Carpet ITFest.</p>
+        </div>
+        <div class="clay clay-lift" style="padding:20px 22px; background:var(--lemon-soft);">
+          <div style="font-size:15px; font-weight:800;">🖨️ Paling Sering Mengajukan: <span style="color:#B45309;">Nadia Kirana Afifah</span></div>
+          <p style="font-size:14px; color:var(--ink-soft); margin-top:4px;">Mengajukan penggantian print Proposal &amp; LPJ sebanyak <strong>10 kali</strong> sepanjang periode (total Rp776.638).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KAS BULANAN LEADERBOARD + CHAT CALLOUTS -->
+    <section id="kas" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="tag tag-mint">05 · Klasemen Iuran Kas</span>
+          <h2 class="sec-title font-mallow">Paling Rajin Bayar Kas</h2>
+          <p class="sec-desc">Dihitung dari iuran kas wajib Rp15.000/bulan selama 11 bulan (Maret 2026 - Januari 2027) untuk seluruh 83 pengurus HMIT termasuk BPH. Target penuh: Rp13.695.000.</p>
+        </div>
+        <div class="pill-switch" id="kasSort">
+          <button class="active" data-sort="pct">% Patuh</button>
+          <button data-sort="rp">Rupiah</button>
+          <button data-sort="lunas">Lunas</button>
+        </div>
+      </div>
+
+      <div class="kas-layout">
+        <div class="clay">
+          <div class="list-stack" id="kasList"></div>
+        </div>
+
+        <div class="chat-stack">
+          <div class="chat-bubble" style="background:linear-gradient(155deg, #EDF1FF 0%, #FFFFFF 100%);">
+            <span class="tag tag-sky">🏆 Juara #1 · BPH (93,5%)</span>
+            <p style="font-size:14.5px; color:var(--ink-soft); margin-top:10px;">
+              Rata-rata <strong>10,29 dari 11 bulan</strong> terbayar (Rp1.080.000 / Rp1.155.000), <strong>5 dari 7 anggota lunas penuh</strong>, dan hanya 1x kena denda. Disusul <strong>Ristek (89,8%)</strong> dan <strong>Adkesma (85,5% · terbanyak lunas: 7/10 orang)</strong>.
+            </p>
+          </div>
+
+          <div class="chat-bubble right" style="background:linear-gradient(155deg, #FFFBEB 0%, #FFFFFF 100%);">
+            <span class="tag tag-lemon">⚡ Speedrun Lunas Squad</span>
+            <p style="font-size:14.5px; color:var(--ink-soft); margin-top:10px;">
+              5 pengurus yang langsung melunasi kas penuh 1 tahun sejak awal April:
+            </p>
+            <div class="chips-wrap">
+              <span class="chip">🥇 Salsa Bil Ulla (PSDM)</span>
+              <span class="chip">Syela Zeruya (Adkesma)</span>
+              <span class="chip">Wira Samudra (Adkesma)</span>
+              <span class="chip">Dionisius Marcell (BPH)</span>
+              <span class="chip">Rayhan Agnan (Medfo)</span>
+            </div>
+          </div>
+
+          <div class="chat-bubble" style="background:linear-gradient(155deg, #FFF0F6 0%, #FFFFFF 100%);">
+            <div style="font-size:14px; font-weight:800; color:#C22563;">Sisa Iuran Belum Terbayar</div>
+            <div class="font-mono" style="font-size:24px; font-weight:800; color:var(--pink); margin:4px 0;">Rp3.585.000</div>
+            <p style="font-size:14px; color:var(--ink-soft);">Total 239 bulan iuran dari 83 pengurus yang masih tersisa (terbanyak di Medfo 51,5%, KWU 56,8%, dan PSDM 69,4%).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GOPAY QRIS BREAKDOWN -->
+    <section id="qris" class="sec">
+      <div class="sec-head">
+        <div>
+          <span class="tag tag-peach">06 · Rincian Pemasukan QRIS</span>
+          <h2 class="sec-title font-mallow">156 Transaksi GoPay</h2>
+          <p class="sec-desc">Total pemasukan bersih via QRIS GoPay periode 19 Juni - 18 Desember 2026 sebesar <strong>Rp39.959.766</strong> (setelah potongan biaya layanan QRIS Rp97.437).</p>
+        </div>
+      </div>
+
+      <div class="clay">
+        <div class="qris-grid">
+          <svg viewBox="0 0 42 42" class="donut-svg" id="qrisDonut"></svg>
+          <div>
+            <div class="qris-legend" id="qrisLegend"></div>
+            <div style="margin-top:14px; padding:14px 16px; border-radius:18px; background:var(--sky-soft); font-size:14px; color:var(--ink-soft);">
+              <strong style="color:var(--ink);">Hari Paling Ramai:</strong> 17 Desember 2026, total <strong style="color:var(--ink);">Rp17.749.314</strong> masuk dalam sehari (2 pencairan dana TU kampus + iuran kas).
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <div>
-        <strong class="font-display" style="color:var(--ink); font-size:15px;">HMIT ITS · Kabinet Rangkai Asa 2026/2027</strong><br />
-        Rekap Keuangan Tahunan · Data per 19 Desember 2026
+    <!-- STUDIO MALLOW TOY KEYBOARD FOOTER -->
+    <footer class="kb-footer">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div class="font-mallow" style="font-size:22px;">HMIT ITS · Rangkai Asa 26/27</div>
+          <div style="font-size:14px; color:var(--ink-soft);">Rekap Keuangan Tahunan · Data per 19 Desember 2026</div>
+        </div>
+        <span class="tag tag-mint">100% Transparan</span>
       </div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <button class="btn-secondary" id="openStoryFooter" style="padding:10px 18px; font-size:13px; min-height:42px;">▶ Putar Ulang Story</button>
+
+      <div class="kb-row">
+        <a href="#struk" class="keycap">🧾 Struk 2027</a>
+        <a href="#bulanan" class="keycap">📊 Bulanan</a>
+        <a href="#departemen" class="keycap">🏛️ Departemen</a>
+        <a href="#talangan" class="keycap">💸 Talangan</a>
+        <a href="#kas" class="keycap">🪙 Kas</a>
+        <button class="keycap keycap-recap" id="openRecapFooter">▶ Recap</button>
       </div>
     </footer>
   </main>
 
-  <!-- INTERACTIVE WRAPPED STORY MODAL (7 SLIDES) -->
-  <div class="story-overlay" id="storyOverlay" role="dialog" aria-modal="true">
-    <div class="story-phone" id="storyPhone">
+  <!-- RECAP MODAL (7 SLIDES) -->
+  <div class="recap-overlay" id="recapOverlay" role="dialog" aria-modal="true" aria-label="HMIT 2026 Recap">
+    <div class="recap-deck" id="recapDeck">
       <div>
-        <div class="story-bars" id="storyBars"></div>
-        <div class="story-top-row">
-          <span class="font-mono" id="storyCounter" style="font-size:12px; font-weight:800; opacity:0.8;">SLIDE 1 / 7</span>
-          <button class="story-close" id="closeStory" aria-label="Close">✕</button>
+        <div class="recap-bars" id="recapBars"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+          <span class="font-mono" id="recapCounter" style="font-size:13px; font-weight:700; opacity:0.75;">1 / 7</span>
+          <button id="closeRecap" aria-label="Tutup" style="width:38px; height:38px; border-radius:999px; border:none; background:rgba(255,255,255,0.65); color:var(--ink); font-size:16px; font-weight:800; cursor:pointer;">✕</button>
         </div>
       </div>
-      <div class="story-body" id="storyBody"></div>
-      <div class="story-nav">
-        <button class="story-btn" id="prevSlide">← Back</button>
-        <button class="story-btn solid" id="nextSlide">Next →</button>
+      <div class="recap-body" id="recapBody"></div>
+      <div class="recap-nav">
+        <button class="recap-btn" id="prevSlide">← Kembali</button>
+        <button class="recap-btn next" id="nextSlide">Lanjut →</button>
       </div>
     </div>
   </div>
 
   <script>
-    const MONTHLY = [
-      { m: 'Mar', full: 'Maret',     tIn: 13416413, tOut: 0,        oIn: 13416413, oOut: 0,        tag: 'Awal Periode', story: 'Dana kas warisan periode 2025 sebesar Rp13.416.413 resmi masuk sebagai modal awal Kabinet Rangkai Asa. Belum ada pengeluaran kegiatan.' },
-      { m: 'Apr', full: 'April',     tIn: 2900513,  tOut: 1855813,  oIn: 2900513,  oOut: 1855813,  tag: 'Mulai Jalan',  story: 'Pengeluaran pertama cair: Perkusi Trinity (Rp1,5 Jt), Pigura IT Level Up, Bukber IT, dan biaya print proposal. Penggantian dana TU pertama juga cair Rp321.013!' },
-      { m: 'Mei', full: 'Mei',       tIn: 26141324, tOut: 4323233,  oIn: 3396843,  oOut: 4323233,  tag: 'Wisuda 133',   story: 'Pengeluaran utama untuk Wisuda 133 (Rp1,97 Jt), LINK-In (Rp782rb), dan AtlIT April (Rp540rb). Bulan ini juga ada titipan sementara Kas ARA sebesar Rp22.744.481.' },
-      { m: 'Jun', full: 'Juni',      tIn: 1904612,  tOut: 1027000,  oIn: 1904612,  oOut: 1027000,  tag: 'Ritme Stabil', story: 'Belanja kegiatan IFC (Rp500rb), BenchmarkIT 1.0 (Rp227rb), RunIT (Rp148rb), dan Belbar ETS (Rp130rb). Pemasukan termasuk denda SPJ LINK-In Rp20rb & dana TU Rp527,6rb.' },
-      { m: 'Jul', full: 'Juli',      tIn: 1201349,  tOut: 24489527, oIn: 1201349,  oOut: 1745046,  tag: 'ARA Kembali',  story: 'Pengembalian penuh dana titipan Kas ARA sebesar Rp22.744.481! Pengeluaran kegiatan HMIT bulan ini hanya untuk Cat Bendera HMIT (Rp1.745.046).' },
-      { m: 'Agu', full: 'Agustus',   tIn: 340000,   tOut: 861785,   oIn: 340000,   oOut: 861785,   tag: 'Bulan Tenang', story: 'Bulan paling hemat setelah Maret: hanya pengeluaran AtlIT Mei (Rp731.785) dan mentor Belbar EAS Genap (Rp130.000).' },
-      { m: 'Sep', full: 'September', tIn: 1435000,  tOut: 4281563,  oIn: 1435000,  oOut: 4281563,  tag: 'Musim OKKBK',  story: 'Pengeluaran ramai kembali lewat OKKBK 2026 (Rp2,13 Jt), peminjaman dana dekorasi (Rp1 Jt), dan registrasi IBL (Rp600rb). Iuran kas masuk Rp1,435 Jt.' },
-      { m: 'Okt', full: 'Oktober',   tIn: 6640108,  tOut: 11217047, oIn: 6640108,  oOut: 11217047, tag: 'Puncak ITFest',story: 'Bulan tersibuk #2! Peminjaman ITFest Rp6,405 Jt (Sound, Red Carpet, DJ), Wisuda 134 Rp1,71 Jt, AtlIT Sep Rp805rb, dan DinamIT Rp544rb. Penggantian TU cair Rp4,97 Jt!' },
-      { m: 'Nov', full: 'November',  tIn: 9423531,  tOut: 9925405,  oIn: 3042731,  oOut: 3525405,  tag: 'CompIT & Bus', story: 'Hadiah CompIT Rp1,8 Jt, AtlIT Okt & Nov Rp622rb, pemateri Career Talk Rp300rb, ditambah dana titipan bus Benchmark UGM Rp6,4 Jt yang diteruskan ke vendor bus.' },
-      { m: 'Des', full: 'Desember',  tIn: 19575166, tOut: 13875268, oIn: 19575166, oOut: 13875268, tag: 'Grand Finale', story: 'Puncak pelunasan #1: Benchmark UGM (Rp7,38 Jt), Declare 6.0 (Rp2,19 Jt), ITFest (Rp1,98 Jt), dan Trinity (Rp684rb). Dana TU cair Rp19,13 Jt → arus kas Desember surplus +Rp5,70 Jt!' }
-    ];
-
-    const DEPTS = [
-      { dept: 'Dagri',   total: 21395645, req: 13786745, pinj: 7608900, nonreq: 0,      tx: 28, tu: 11797789, color: '#FF5A36', note: 'Wisuda 133 & 134, ITFest, AtlIT, DinamIT, Trinity, ITMusik, Perkusi, IBL, dan IFC' },
-      { dept: 'BPH',     total: 8247094,  req: 7891894,  pinj: 0,       nonreq: 355200, tx: 18, tu: 377700,   color: '#2E5BFF', note: 'Armada & driver Benchmark UGM + CabsIT (Rp6,73 Jt), print proposal/LPJ, dan langganan Google Drive' },
-      { dept: 'PSDM',    total: 6161146,  req: 6161146,  pinj: 0,       nonreq: 0,      tx: 5,  tu: 1648900,  color: '#9B6BFF', note: 'Declare 6.0 (Rp2,19 Jt), OKKBK (Rp2,13 Jt), Cat Bendera HMIT (Rp1,75 Jt), IT Boost, dan LKMM-TD' },
-      { dept: 'Hublu',   total: 2378920,  req: 2378920,  pinj: 0,       nonreq: 0,      tx: 9,  tu: 8309039,  color: '#00B894', note: 'Benchmark 1.0/2.0/3.0, IT Care Mengabdi 2.0, ITGC, dan Company Visit (penggantian TU termasuk biaya bus Rp6,6 Jt!)' },
-      { dept: 'Adkesma', total: 2164540,  req: 2164540,  pinj: 0,       nonreq: 0,      tx: 11, tu: 319449,   color: '#F59E0B', note: 'LINK-In (Rp864rb), Career Talk (Rp570rb), Belbar ETS/EAS (Rp650rb), dan cetak banner' },
-      { dept: 'Ristek',  total: 2024015,  req: 2024015,  pinj: 0,       nonreq: 0,      tx: 2,  tu: 0,        color: '#0EA5E9', note: 'Hadiah Pemenang CompIT (Rp1,80 Jt) dan perpanjangan domain Website HMIT (Rp224rb)' },
-      { dept: 'Medfo',   total: 340800,   req: 0,        pinj: 0,       nonreq: 340800, tx: 1,  tu: 0,        color: '#EC4899', note: 'Penggantian dana kegiatan BMS (Okt). Akan menyusul bagi hasil dan denda keterlambatan request dari Medfo (nominal menyusul).' },
-      { dept: 'KWU',     total: 0,        req: 0,        pinj: 0,       nonreq: 0,      tx: 0,  tu: 0,        color: '#65A30D', contrib: 1334000, note: 'Rp0 pengeluaran dari kas HMIT! Sudah menyetor bagi hasil Rp1.334.000 ke HMIT + perkiraan Rp3.300.000 bagi hasil Jaket Himpunan (total Rp4,63 Jt!)' }
-    ];
-
-    const MVP_DATA = {
-      overall: [
-        { rank: 1, medal: '🥇', name: 'Dina Rahmadani', dept: 'DAGRI · Sekretaris Departemen', amt: 10246745, tx: '15 kali pengajuan', badge: 'Backbone of Dagri', desc: 'Menghimpun dan menalangi 15 pengajuan kegiatan Dagri sepanjang tahun, mulai dari Wisuda 133 & 134, ITFest, AtlIT, DinamIT, Trinity, hingga IT Anniv.' },
-        { rank: 2, medal: '🥈', name: 'Tiara Putri Prasetya', dept: 'PSDM · Sekretaris Departemen', amt: 4394100, tx: '3 kali pengajuan', badge: 'Big-Event Carrier', desc: 'Lewat 3 kegiatan besar PSDM, membantu menalangi kebutuhan OKKBK (Rp2,13 Jt), Declare 6.0 (Rp2,19 Jt), dan IT Boost (Rp80,5rb).' },
-        { rank: 3, medal: '🥉', name: 'Diandra Naufal Abror', dept: 'BPH · Pengurus', amt: 4255756, tx: '1 kali pengajuan', badge: 'Armada Support', desc: 'Membantu menalangi pelunasan biaya armada bus kegiatan BenchmarkIT 3.0 UGM senilai Rp4,25 Jt terlebih dahulu sebelum proses pencairan dana selesai.' }
-      ],
-      solo: [
-        { rank: 1, medal: '🥇', name: 'Diandra Naufal Abror', dept: 'BPH · Pengurus', amt: 4255756, tx: '1 kali pengajuan', badge: 'Armada Support', desc: 'Membantu menalangi pelunasan biaya armada bus kegiatan BenchmarkIT 3.0 UGM senilai Rp4.255.756 agar perjalanan berjalan lancar.' },
-        { rank: 2, medal: '🥈', name: 'Albert Chen', dept: 'PSDM · Pengurus', amt: 1745046, tx: '1 kali pengajuan', badge: 'Flag Squad 🎨', desc: 'Menalangi pengadaan kain, jahit, banner, dan cat bendera HMIT senilai Rp1.745.046 pada bulan Juli.' },
-        { rank: 3, medal: '🥉', name: 'Muhammad Huda Rabbani', dept: 'DAGRI · Pengurus', amt: 1500000, tx: '1 kali pengajuan', badge: 'Beat Dropper 🥁', desc: 'Menalangi pembelian perlengkapan perkusi untuk kegiatan Trinity senilai Rp1.500.000 pada bulan April.' }
-      ]
-    };
-
-    const KAS_DEPTS = [
-      { dept: 'BPH',     members: 7,  paid: 1080000, max: 1155000, pct: 93.5, avg: 10.29, lunas: 5, denda: 1, color: '#2E5BFF' },
-      { dept: 'Ristek',  members: 8,  paid: 1185000, max: 1320000, pct: 89.8, avg: 9.88,  lunas: 4, denda: 4, color: '#0EA5E9' },
-      { dept: 'Adkesma', members: 10, paid: 1410000, max: 1650000, pct: 85.5, avg: 9.40,  lunas: 7, denda: 4, color: '#22C55E' },
-      { dept: 'Hublu',   members: 13, paid: 1680000, max: 2145000, pct: 78.3, avg: 8.62,  lunas: 4, denda: 4, color: '#00B894' },
-      { dept: 'Dagri',   members: 14, paid: 1725000, max: 2310000, pct: 74.7, avg: 8.21,  lunas: 0, denda: 5, color: '#F59E0B' },
-      { dept: 'PSDM',    members: 11, paid: 1260000, max: 1815000, pct: 69.4, avg: 7.64,  lunas: 3, denda: 5, color: '#9B6BFF' },
-      { dept: 'KWU',     members: 8,  paid: 750000,  max: 1320000, pct: 56.8, avg: 6.25,  lunas: 0, denda: 5, color: '#FB7185' },
-      { dept: 'Medfo',   members: 12, paid: 1020000, max: 1980000, pct: 51.5, avg: 5.67,  lunas: 2, denda: 3, color: '#FF5A36' }
-    ];
-
-    const GOPAY_SLICES = [
-      { label: 'Penggantian Dana TU Kampus',     val: 26273966, color: '#2E5BFF', note: '8 transfer · biaya QRIS Rp78.237' },
-      { label: 'Titipan Armada Bus UGM (Hublu)', val: 6380800,  color: '#9B6BFF', note: '1 transfer · biaya QRIS Rp19.200' },
-      { label: 'Kas Bulanan Wajib (Isi Form)',   val: 4785000,  color: '#C8F560', note: '121 pembayaran terverifikasi' },
-      { label: 'Kas/Denda Langsung (Tanpa Form)',val: 975000,   color: '#FFE566', note: '9 scan QRIS langsung' },
-      { label: 'Denda Telat Kas & SPJ',          val: 615000,   color: '#FF5A36', note: 'Rp600rb denda kas + Rp15rb SPJ' },
-      { label: 'Pengembalian Dana & Lainnya',    val: 930000,   color: '#4BE3AC', note: 'Rp660rb koreksi TF + Rp270rb lainnya' }
-    ];
-
     const fmtRp = (n) => (n < 0 ? '-Rp' : 'Rp') + Math.abs(Math.round(n)).toLocaleString('id-ID');
 
-    // 1. MONTHLY CHART
-    let currentMonthlyMode = 'ops';
-    let selectedMonthIdx = 9;
+    // 1. STUDIO MALLOW INTERACTIVE BUBBLE WRAP (9 Key Facts)
+    const BUBBLES = [
+      { icon: '🎉', val: '81 Acara',   lbl: 'Terverifikasi' },
+      { icon: '💸', val: 'Rp154,8 Jt', lbl: 'Perputaran Kas' },
+      { icon: '🏛️', val: 'Rp28,16 Jt', lbl: 'Cair dari TU' },
+      { icon: '✅', val: '68 / 68',    lbl: 'Pengajuan Lunas' },
+      { icon: '🪙', val: '25 Orang',   lbl: 'Lunas 11 Bln' },
+      { icon: '👑', val: 'BPH 93,5%',  lbl: 'Paling Rajin Kas' },
+      { icon: '🛍️', val: '+Rp4,63 Jt', lbl: 'Kontribusi KWU' },
+      { icon: '📱', val: '156 QRIS',   lbl: '100% Cocok' },
+      { icon: '🚀', val: 'Rp14,27 Jt', lbl: 'Estimasi 2027' }
+    ];
+    const poppedSet = new Set();
+
+    function playSoftPop() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.065);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.075);
+      } catch (e) {}
+    }
+
+    function renderBubbles() {
+      const grid = document.getElementById('bubbleGrid');
+      grid.innerHTML = BUBBLES.map((b, i) => `
+        <button type="button" class="bubble ${poppedSet.has(i) ? 'popped' : ''}" data-b="${i}">
+          <span class="b-idle">
+            <span style="font-size:20px; line-height:1;">${b.icon}</span>
+            <span>Pop!</span>
+          </span>
+          <span class="b-reveal">
+            <div class="b-num font-mono">${b.val}</div>
+            <div class="b-lbl">${b.lbl}</div>
+          </span>
+        </button>`).join('');
+      document.getElementById('popCounter').textContent = `${poppedSet.size}/${BUBBLES.length} pop`;
+      grid.querySelectorAll('.bubble').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.b);
+          if (!poppedSet.has(idx)) {
+            poppedSet.add(idx);
+            playSoftPop();
+            renderBubbles();
+          }
+        });
+      });
+    }
+    document.getElementById('popAllBtn').addEventListener('click', () => {
+      BUBBLES.forEach((_, i) => poppedSet.add(i));
+      playSoftPop();
+      renderBubbles();
+    });
+    document.getElementById('resetBubbleBtn').addEventListener('click', () => {
+      poppedSet.clear();
+      renderBubbles();
+    });
+
+    // 2. MONTHLY DATA & DUAL RENDERER (Desktop Bars + Mobile Vertical Accordion)
+    const MONTHLY = [
+      { m: 'Mar', full: 'Maret',     tIn: 13416413, tOut: 0,        oIn: 13416413, oOut: 0,        tag: 'Awal Periode', story: 'Kas warisan periode 2025 sebesar Rp13.416.413 masuk sebagai modal awal Kabinet Rangkai Asa. Belum ada pengeluaran.' },
+      { m: 'Apr', full: 'April',     tIn: 2900513,  tOut: 1855813,  oIn: 2900513,  oOut: 1855813,  tag: 'Mulai Jalan',  story: 'Pengeluaran pertama cair: Perkusi Trinity (Rp1,5 Jt), Pigura IT Level Up, Bukber IT, dan print proposal. Dana TU pertama cair Rp321.013.' },
+      { m: 'Mei', full: 'Mei',       tIn: 26141324, tOut: 4323233,  oIn: 3396843,  oOut: 4323233,  tag: 'Wisuda 133',   story: 'Belanja utama untuk Wisuda 133 (Rp1,97 Jt), LINK-In (Rp782rb), dan AtlIT April (Rp540rb). Bulan ini juga ada titipan sementara Kas ARA Rp22.744.481.' },
+      { m: 'Jun', full: 'Juni',      tIn: 1904612,  tOut: 1027000,  oIn: 1904612,  oOut: 1027000,  tag: 'Stabil',       story: 'Belanja acara IFC (Rp500rb), BenchmarkIT 1.0 (Rp227rb), RunIT (Rp148rb), dan Belbar ETS (Rp130rb). Pemasukan termasuk dana TU Rp527,6rb.' },
+      { m: 'Jul', full: 'Juli',      tIn: 1201349,  tOut: 24489527, oIn: 1201349,  oOut: 1745046,  tag: 'ARA Kembali',  story: 'Pengembalian penuh dana titipan Kas ARA sebesar Rp22.744.481. Belanja kegiatan HMIT bulan ini hanya untuk Cat Bendera HMIT (Rp1.745.046).' },
+      { m: 'Agu', full: 'Agustus',   tIn: 340000,   tOut: 861785,   oIn: 340000,   oOut: 861785,   tag: 'Tenang',       story: 'Bulan paling hemat setelah Maret: hanya pengeluaran AtlIT Mei (Rp731.785) dan mentor Belbar EAS Genap (Rp130.000).' },
+      { m: 'Sep', full: 'September', tIn: 1435000,  tOut: 4281563,  oIn: 1435000,  oOut: 4281563,  tag: 'OKKBK',        story: 'Pengeluaran ramai lewat OKKBK 2026 (Rp2,13 Jt), peminjaman dana dekorasi (Rp1 Jt), dan registrasi IBL (Rp600rb). Kas wajib masuk Rp1,435 Jt.' },
+      { m: 'Okt', full: 'Oktober',   tIn: 6640108,  tOut: 11217047, oIn: 6640108,  oOut: 11217047, tag: 'ITFest Peak',  story: 'Bulan tersibuk #2: peminjaman ITFest Rp6,405 Jt (Sound, Red Carpet, DJ), Wisuda 134 Rp1,71 Jt, AtlIT Sep Rp805rb, dan DinamIT Rp544rb. TU cair Rp4,97 Jt.' },
+      { m: 'Nov', full: 'November',  tIn: 9423531,  tOut: 9925405,  oIn: 3042731,  oOut: 3525405,  tag: 'CompIT & Bus', story: 'Hadiah CompIT Rp1,8 Jt, AtlIT Okt & Nov Rp622rb, pemateri Career Talk Rp300rb, ditambah dana titipan bus Benchmark UGM Rp6,4 Jt ke vendor bus.' },
+      { m: 'Des', full: 'Desember',  tIn: 19575166, tOut: 13875268, oIn: 19575166, oOut: 13875268, tag: 'Grand Finale', story: 'Puncak pelunasan #1: Benchmark UGM (Rp7,38 Jt), Declare 6.0 (Rp2,19 Jt), ITFest (Rp1,98 Jt), dan Trinity (Rp684rb). Dana TU cair Rp19,13 Jt sehingga surplus +Rp5,70 Jt.' }
+    ];
+
+    let monthlyMode = 'ops';
+    let selectedMonth = 9;
 
     function renderMonthly() {
-      const stage = document.getElementById('monthlyChart');
-      const isOps = currentMonthlyMode === 'ops';
+      const isOps = monthlyMode === 'ops';
       const maxVal = Math.max(...MONTHLY.map(x => Math.max(isOps ? x.oIn : x.tIn, isOps ? x.oOut : x.tOut)));
-      stage.innerHTML = MONTHLY.map((x, i) => {
+
+      // Desktop bars
+      const desk = document.getElementById('monthlyDeskChart');
+      desk.innerHTML = MONTHLY.map((x, i) => {
         const iv = isOps ? x.oIn : x.tIn;
         const ov = isOps ? x.oOut : x.tOut;
-        const ih = Math.max(4, Math.round((iv / maxVal) * 180));
-        const oh = Math.max(4, Math.round((ov / maxVal) * 180));
+        const ih = Math.max(6, Math.round((iv / maxVal) * 176));
+        const oh = Math.max(6, Math.round((ov / maxVal) * 176));
         return `
-          <button type="button" class="m-col ${i === selectedMonthIdx ? 'active' : ''}" data-idx="${i}">
-            <div class="m-bars">
-              <div class="m-bar in" style="height:${ih}px" title="Masuk ${x.full}: ${fmtRp(iv)}"></div>
-              <div class="m-bar out" style="height:${oh}px" title="Keluar ${x.full}: ${fmtRp(ov)}"></div>
+          <button type="button" class="d-col ${i === selectedMonth ? 'active' : ''}" data-idx="${i}">
+            <div class="d-pair">
+              <div class="d-bar in" style="height:${ih}px" title="Masuk ${x.full}: ${fmtRp(iv)}"></div>
+              <div class="d-bar out" style="height:${oh}px" title="Keluar ${x.full}: ${fmtRp(ov)}"></div>
             </div>
-            <div class="m-lbl">${x.m}</div>
+            <span class="d-lbl">${x.m}</span>
           </button>`;
       }).join('');
 
       document.getElementById('monthlyTotalNote').textContent = isOps
-        ? 'Total Pengeluaran Kegiatan: Rp42.712.160'
-        : 'Total Seluruh Dana Keluar: Rp71.856.641';
+        ? 'Total Keluar Kegiatan: Rp42.712.160'
+        : 'Total Semua Dana Keluar: Rp71.856.641';
 
-      stage.querySelectorAll('.m-col').forEach(el => {
+      desk.querySelectorAll('.d-col').forEach(el => {
         el.addEventListener('click', () => {
-          selectedMonthIdx = Number(el.dataset.idx);
+          selectedMonth = Number(el.dataset.idx);
           renderMonthly();
         });
       });
 
-      const d = MONTHLY[selectedMonthIdx];
+      const d = MONTHLY[selectedMonth];
       const iv = isOps ? d.oIn : d.tIn;
       const ov = isOps ? d.oOut : d.tOut;
       const net = iv - ov;
-      document.getElementById('monthInspector').innerHTML = `
+      document.getElementById('monthDeskInspector').innerHTML = `
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span class="pill pill-lavender">${d.tag}</span>
-            <span class="font-mono" style="font-size:12px; font-weight:700; color:var(--ink-muted);">${selectedMonthIdx + 1}/10 BULAN</span>
-          </div>
-          <h3 class="font-display" style="font-size:1.85rem; font-weight:800; margin-top:10px;">${d.full} 2026</h3>
-          <p style="font-size:13.5px; color:var(--ink-soft); margin-top:8px;">${d.story}</p>
+          <span class="tag tag-sky">${d.tag}</span>
+          <h3 class="font-mallow" style="font-size:30px; margin-top:10px;">${d.full} 2026</h3>
+          <p style="font-size:15px; color:var(--ink-soft); margin-top:8px;">${d.story}</p>
         </div>
-        <div style="display:grid; gap:10px; margin-top:10px;">
-          <div style="display:flex; justify-content:space-between; padding:11px 14px; border-radius:14px; background:#fff; border:1.8px solid var(--border); gap:8px;">
-            <span style="font-size:13px; font-weight:700;">Uang Masuk</span>
-            <strong class="font-mono" style="color:var(--lime-deep);">${fmtRp(iv)}</strong>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="r-row" style="background:#fff; padding:12px 14px; border-radius:14px;">
+            <span>Uang Masuk</span><strong class="font-mono" style="color:var(--mint);">${fmtRp(iv)}</strong>
           </div>
-          <div style="display:flex; justify-content:space-between; padding:11px 14px; border-radius:14px; background:#fff; border:1.8px solid var(--border); gap:8px;">
-            <span style="font-size:13px; font-weight:700;">Uang Keluar</span>
-            <strong class="font-mono" style="color:var(--coral);">${fmtRp(ov)}</strong>
+          <div class="r-row" style="background:#fff; padding:12px 14px; border-radius:14px;">
+            <span>Uang Keluar</span><strong class="font-mono" style="color:var(--pink);">${fmtRp(ov)}</strong>
           </div>
-          <div style="display:flex; justify-content:space-between; padding:11px 14px; border-radius:14px; background:var(--ink); color:#fff; border:1.8px solid var(--border); gap:8px;">
-            <span style="font-size:13px; font-weight:700;">Selisih Bulan Ini</span>
-            <strong class="font-mono" style="color:${net >= 0 ? 'var(--lime)' : '#FF8A70'};">${net >= 0 ? '+' : ''}${fmtRp(net)}</strong>
+          <div class="r-row" style="background:var(--ink); padding:12px 14px; border-radius:14px;">
+            <span style="color:rgba(255,255,255,0.82);">Selisih Bulan Ini</span>
+            <strong class="font-mono" style="color:${net >= 0 ? '#5BF0B8' : '#FF99BC'};">${net >= 0 ? '+' : ''}${fmtRp(net)}</strong>
           </div>
-        </div>
-      `;
+        </div>`;
+
+      // Mobile pure vertical list (zero zoom, zero sideways scroll)
+      const mob = document.getElementById('monthlyMobileList');
+      mob.innerHTML = MONTHLY.map((x, i) => {
+        const mIn = isOps ? x.oIn : x.tIn;
+        const mOut = isOps ? x.oOut : x.tOut;
+        const wIn = maxVal ? Math.max(mIn === 0 ? 0 : 4, Math.round((mIn / maxVal) * 100)) : 0;
+        const wOut = maxVal ? Math.max(mOut === 0 ? 0 : 4, Math.round((mOut / maxVal) * 100)) : 0;
+        const isOpen = i === selectedMonth;
+        return `
+          <button type="button" class="mm-card ${isOpen ? 'open' : ''}" data-idx="${i}">
+            <div class="mm-head">
+              <strong style="font-size:16px; color:var(--ink);">${x.full}</strong>
+              <span class="tag ${isOpen ? 'tag-sky' : ''}" style="font-size:12.5px; padding:4px 11px;">${x.tag} ${isOpen ? '▴' : '▾'}</span>
+            </div>
+            <div class="mm-bars">
+              <div class="mm-bar-row">
+                <span style="color:var(--ink-soft); font-weight:700;">Masuk</span>
+                <div class="mm-track"><div class="mm-fill" style="width:${wIn}%; background:var(--mint);"></div></div>
+                <strong class="font-mono" style="color:#0B7A54;">${fmtRp(mIn)}</strong>
+              </div>
+              <div class="mm-bar-row">
+                <span style="color:var(--ink-soft); font-weight:700;">Keluar</span>
+                <div class="mm-track"><div class="mm-fill" style="width:${wOut}%; background:var(--pink);"></div></div>
+                <strong class="font-mono" style="color:#C22563;">${fmtRp(mOut)}</strong>
+              </div>
+            </div>
+            <div class="mm-story">${x.story}</div>
+          </button>`;
+      }).join('');
+
+      mob.querySelectorAll('.mm-card').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedMonth = Number(el.dataset.idx);
+          renderMonthly();
+        });
+      });
     }
 
     document.querySelectorAll('#monthlyMode button').forEach(b => {
       b.addEventListener('click', () => {
         document.querySelectorAll('#monthlyMode button').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        currentMonthlyMode = b.dataset.mode;
+        monthlyMode = b.dataset.mode;
         renderMonthly();
       });
     });
 
-    // 2. DEPARTMENT SPENDING
-    let currentDeptMode = 'bruto';
+    // 3. DEPARTMENT SPENDING
+    const DEPTS = [
+      { dept: 'Dagri',   total: 21395645, tx: 28, tu: 11797789, color: '#FF5E99', note: 'Wisuda 133 & 134, ITFest, AtlIT, DinamIT, Trinity, ITMusik, Perkusi, IBL, dan IFC.' },
+      { dept: 'BPH',     total: 8247094,  tx: 18, tu: 377700,   color: '#5570FF', note: 'Armada & driver Benchmark UGM + CabsIT (Rp6,73 Jt), print proposal/LPJ, dan Google Drive.' },
+      { dept: 'PSDM',    total: 6161146,  tx: 5,  tu: 1648900,  color: '#8B6CFF', note: 'Declare 6.0 (Rp2,19 Jt), OKKBK (Rp2,13 Jt), Cat Bendera HMIT (Rp1,75 Jt), IT Boost, dan LKMM-TD.' },
+      { dept: 'Hublu',   total: 2378920,  tx: 9,  tu: 8309039,  color: '#16B37C', note: 'Benchmark 1.0/2.0/3.0, IT Care Mengabdi 2.0, ITGC, dan Company Visit (penggantian TU termasuk bus Rp6,6 Jt).' },
+      { dept: 'Adkesma', total: 2164540,  tx: 11, tu: 319449,   color: '#F59E0B', note: 'LINK-In (Rp864rb), Career Talk (Rp570rb), Belbar ETS/EAS (Rp650rb), dan cetak banner.' },
+      { dept: 'Ristek',  total: 2024015,  tx: 2,  tu: 0,        color: '#0EA5E9', note: 'Hadiah Pemenang CompIT (Rp1,80 Jt) dan perpanjangan domain Website HMIT (Rp224rb).' },
+      { dept: 'Medfo',   total: 340800,   tx: 1,  tu: 0,        color: '#EC4899', contribLabel: 'Setor +Rp25.000', note: 'Penggantian dana kegiatan BMS (Okt). Menyumbang Rp25.000 dari denda keterlambatan request untuk kas 2027.' },
+      { dept: 'KWU',     total: 0,        tx: 0,  tu: 0,        color: '#16B37C', contribLabel: 'Setor Rp1,33 Jt + Rp3,3 Jt', note: 'Rp0 pengeluaran dari kas HMIT. Sudah menyetor bagi hasil Rp1.334.000 ke HMIT + perkiraan Rp3.300.000 Jaket Himpunan.' }
+    ];
+
+    let deptMode = 'kas';
     function renderDepts() {
-      const wrap = document.getElementById('deptSpendingList');
       const maxTot = Math.max(...DEPTS.map(d => d.total));
-      wrap.innerHTML = DEPTS.map((d, idx) => {
+      document.getElementById('deptList').innerHTML = DEPTS.map((d, idx) => {
         const w = maxTot ? (d.total / maxTot) * 100 : 0;
         const tuW = maxTot ? Math.min(100, (d.tu / maxTot) * 100) : 0;
-        const kwuBadge = d.contrib
-          ? `<span class="pill pill-lime" style="font-size:11px; padding:2px 8px;">Setor HMIT: +${fmtRp(d.contrib)}</span>`
-          : '';
-        const rightMeta = currentDeptMode === 'bruto'
-          ? `<span class="font-mono" style="font-weight:800;">${fmtRp(d.total)}</span> <span style="font-size:12px; color:var(--ink-muted);">(${d.tx} pengajuan)</span> ${kwuBadge}`
-          : `<span class="font-mono" style="font-weight:800;">${fmtRp(d.total)}</span> ${d.contrib ? kwuBadge : `<span class="pill" style="font-size:11px; padding:2px 8px; background:var(--cobalt-soft); border-color:var(--cobalt); color:var(--cobalt);">Diganti TU: ${fmtRp(d.tu)}</span>`}`;
+        const badge = d.contribLabel
+          ? `<span class="tag tag-mint" style="font-size:12.5px; padding:4px 10px;">${d.contribLabel}</span>`
+          : (deptMode === 'tu' ? `<span class="tag tag-sky" style="font-size:12.5px; padding:4px 10px;">TU: ${fmtRp(d.tu)}</span>` : '');
         return `
-          <div class="bar-row">
-            <div class="bar-top">
-              <div style="display:flex; align-items:center; gap:9px;">
-                <span class="font-mono" style="font-weight:800; font-size:12px; color:var(--ink-muted);">#${idx + 1}</span>
-                <strong style="font-size:15px;">${d.dept}</strong>
+          <div class="prog-item">
+            <div class="prog-top">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="font-mono" style="font-size:13px; font-weight:700; color:var(--ink-muted);">#${idx + 1}</span>
+                <strong style="font-size:16px;">${d.dept}</strong>
+                <span style="font-size:13px; color:var(--ink-muted);">(${d.tx} pengajuan)</span>
               </div>
-              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; justify-content:flex-end;">${rightMeta}</div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong class="font-mono" style="font-size:15.5px;">${fmtRp(d.total)}</strong>
+                ${badge}
+              </div>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${Math.max(w, d.total === 0 ? 0 : 2)}%; background:${d.color};"></div>
-              ${currentDeptMode === 'tu' && d.tu > 0 ? `<div class="bar-fill-tu" style="width:${tuW}%; border-right:2px solid var(--border);" title="Diganti TU Kampus: ${fmtRp(d.tu)}"></div>` : ''}
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${d.total === 0 ? 0 : Math.max(w, 3)}%; background:${d.color};"></div>
+              ${deptMode === 'tu' && d.tu > 0 ? `<div class="prog-tu" style="width:${tuW}%;" title="Diganti TU: ${fmtRp(d.tu)}"></div>` : ''}
             </div>
-            <div style="font-size:12px; color:var(--ink-soft); margin-top:6px;">${d.note}</div>
+            <div class="prog-note">${d.note}</div>
           </div>`;
       }).join('');
     }
@@ -1032,69 +1147,70 @@
       b.addEventListener('click', () => {
         document.querySelectorAll('#deptMode button').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        currentDeptMode = b.dataset.mode;
+        deptMode = b.dataset.mode;
         renderDepts();
       });
     });
 
-    // 3. MVP TALANGAN PODIUM
-    let currentMvpMode = 'overall';
-    function renderMvp() {
-      const list = MVP_DATA[currentMvpMode];
-      document.getElementById('mvpPodium').innerHTML = list.map(p => `
-        <div class="podium-card podium-${p.rank}">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span class="rank-badge">${p.medal}</span>
-            <span class="pill" style="font-size:11px;">${p.badge}</span>
-          </div>
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-soft);">${p.dept}</div>
-          <h3 class="font-display" style="font-size:1.4rem; font-weight:800; margin-top:3px; line-height:1.15;">${p.name}</h3>
-          <div class="mvp-amt font-mono">${fmtRp(p.amt)}</div>
-          <div style="font-size:12px; font-weight:800; color:var(--cobalt); margin-bottom:10px;">${p.tx}</div>
-          <p style="font-size:13px; color:var(--ink-soft);">${p.desc}</p>
+    // 4. TOP 3 PENOPANG DANA TALANGAN (Single Clean Podium, Equal Treatment)
+    const MVP = [
+      { rank: 1, medal: '🥇', name: 'Dina Rahmadani',       dept: 'Dagri · Sekretaris Departemen', amt: 10246745, tx: '15 pengajuan', desc: 'Menghimpun dan menalangi 15 pengajuan acara Dagri sepanjang tahun, dari Wisuda 133 & 134, ITFest, AtlIT, hingga Trinity.' },
+      { rank: 2, medal: '🥈', name: 'Tiara Putri Prasetya', dept: 'PSDM · Sekretaris Departemen',  amt: 4394100,  tx: '3 pengajuan',  desc: 'Membantu menalangi kebutuhan 3 acara besar PSDM: OKKBK (Rp2,13 Jt), Declare 6.0 (Rp2,19 Jt), dan IT Boost (Rp80,5rb).' },
+      { rank: 3, medal: '🥉', name: 'Diandra Naufal Abror', dept: 'BPH · Pengurus',                amt: 4255756,  tx: '1 pengajuan',  desc: 'Membantu menalangi pelunasan biaya armada bus BenchmarkIT 3.0 UGM terlebih dahulu agar perjalanan berjalan lancar.' }
+    ];
+    document.getElementById('mvpGrid').innerHTML = MVP.map(p => `
+      <div class="mvp-card mvp-${p.rank}">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:32px; line-height:1;">${p.medal}</span>
+          <span class="tag" style="font-size:13px;">${p.tx}</span>
         </div>
-      `).join('');
-    }
-    document.querySelectorAll('#mvpMode button').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#mvpMode button').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        currentMvpMode = b.dataset.mode;
-        renderMvp();
-      });
-    });
+        <div style="font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-top:6px;">${p.dept}</div>
+        <h3 style="font-size:20px; font-weight:800; line-height:1.2;">${p.name}</h3>
+        <div class="mvp-amt font-mono">${fmtRp(p.amt)}</div>
+        <p style="font-size:14.5px; color:var(--ink-soft);">${p.desc}</p>
+      </div>`).join('');
 
-    // 4. KAS BULANAN LEADERBOARD
-    let currentKasSort = 'pct';
+    // 5. KAS BULANAN LEADERBOARD
+    const KAS = [
+      { dept: 'BPH',     members: 7,  paid: 1080000, max: 1155000, pct: 93.5, avg: 10.29, lunas: 5, denda: 1, color: '#5570FF' },
+      { dept: 'Ristek',  members: 8,  paid: 1185000, max: 1320000, pct: 89.8, avg: 9.88,  lunas: 4, denda: 4, color: '#0EA5E9' },
+      { dept: 'Adkesma', members: 10, paid: 1410000, max: 1650000, pct: 85.5, avg: 9.40,  lunas: 7, denda: 4, color: '#16B37C' },
+      { dept: 'Hublu',   members: 13, paid: 1680000, max: 2145000, pct: 78.3, avg: 8.62,  lunas: 4, denda: 4, color: '#14B8A6' },
+      { dept: 'Dagri',   members: 14, paid: 1725000, max: 2310000, pct: 74.7, avg: 8.21,  lunas: 0, denda: 5, color: '#F59E0B' },
+      { dept: 'PSDM',    members: 11, paid: 1260000, max: 1815000, pct: 69.4, avg: 7.64,  lunas: 3, denda: 5, color: '#8B6CFF' },
+      { dept: 'KWU',     members: 8,  paid: 750000,  max: 1320000, pct: 56.8, avg: 6.25,  lunas: 0, denda: 5, color: '#FF7849' },
+      { dept: 'Medfo',   members: 12, paid: 1020000, max: 1980000, pct: 51.5, avg: 5.67,  lunas: 2, denda: 3, color: '#FF5E99' }
+    ];
+    let kasSort = 'pct';
     function renderKas() {
-      const sorted = [...KAS_DEPTS].sort((a, b) => {
-        if (currentKasSort === 'rp') return b.paid - a.paid;
-        if (currentKasSort === 'lunas') return (b.lunas / b.members) - (a.lunas / a.members) || b.lunas - a.lunas;
+      const sorted = [...KAS].sort((a, b) => {
+        if (kasSort === 'rp') return b.paid - a.paid;
+        if (kasSort === 'lunas') return (b.lunas / b.members) - (a.lunas / a.members) || b.lunas - a.lunas;
         return b.pct - a.pct;
       });
-      const maxRp = Math.max(...KAS_DEPTS.map(x => x.paid));
+      const maxRp = Math.max(...KAS.map(x => x.paid));
       document.getElementById('kasList').innerHTML = sorted.map((d, idx) => {
-        const barW = currentKasSort === 'rp' ? (d.paid / maxRp) * 100 : (currentKasSort === 'lunas' ? (d.lunas / d.members) * 100 : d.pct);
-        const metricTxt = currentKasSort === 'rp'
+        const w = kasSort === 'rp' ? (d.paid / maxRp) * 100 : (kasSort === 'lunas' ? (d.lunas / d.members) * 100 : d.pct);
+        const right = kasSort === 'rp'
           ? fmtRp(d.paid)
-          : (currentKasSort === 'lunas' ? `${d.lunas}/${d.members} lunas (${Math.round(d.lunas/d.members*100)}%)` : `${d.pct.toFixed(1)}%`);
+          : (kasSort === 'lunas' ? `${d.lunas}/${d.members} lunas` : `${d.pct.toFixed(1)}%`);
         const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
         return `
-          <div class="bar-row">
-            <div class="bar-top">
+          <div class="prog-item">
+            <div class="prog-top">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="font-mono" style="font-weight:800; width:24px;">${medal}</span>
-                <strong style="font-size:15px;">${d.dept}</strong>
-                <span style="font-size:12px; color:var(--ink-muted);">(${d.members} org · rata-rata ${d.avg} dari 11 bln)</span>
+                <span class="font-mono" style="font-size:14px; font-weight:800; width:24px;">${medal}</span>
+                <strong style="font-size:16px;">${d.dept}</strong>
+                <span style="font-size:13.5px; color:var(--ink-muted);">(${d.members} org · rata-rata ${d.avg} bln)</span>
               </div>
-              <strong class="font-mono" style="font-size:14px;">${metricTxt}</strong>
+              <strong class="font-mono" style="font-size:15.5px;">${right}</strong>
             </div>
-            <div class="bar-track">
-              <div class="bar-fill" style="width:${barW}%; background:${d.color};"></div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${w}%; background:${d.color};"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--ink-soft); margin-top:6px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; font-size:13.5px; color:var(--ink-soft); margin-top:8px;">
               <span>Terkumpul: <strong class="font-mono">${fmtRp(d.paid)}</strong> / ${fmtRp(d.max)}</span>
-              <span>Lunas penuh: <strong>${d.lunas} org</strong> · Telat bayar: <strong>${d.denda}x</strong></span>
+              <span>Lunas penuh: <strong>${d.lunas} org</strong> · Telat: <strong>${d.denda}x</strong></span>
             </div>
           </div>`;
       }).join('');
@@ -1103,245 +1219,230 @@
       b.addEventListener('click', () => {
         document.querySelectorAll('#kasSort button').forEach(x => x.classList.remove('active'));
         b.classList.add('active');
-        currentKasSort = b.dataset.sort;
+        kasSort = b.dataset.sort;
         renderKas();
       });
     });
 
-    // 5. GOPAY DONUT & 2027 PROJECTION SIMULATOR
-    function renderGopayDonut() {
-      const total = GOPAY_SLICES.reduce((s, x) => s + x.val, 0);
+    // 6. GOPAY QRIS DONUT
+    const QRIS = [
+      { label: 'Penggantian Dana TU Kampus',      val: 26273966, color: '#5570FF', note: '8 transfer · biaya QRIS Rp78.237' },
+      { label: 'Titipan Armada Bus UGM (Hublu)',  val: 6380800,  color: '#8B6CFF', note: '1 transfer · biaya QRIS Rp19.200' },
+      { label: 'Kas Bulanan Wajib (Isi Form)',    val: 4785000,  color: '#16B37C', note: '121 pembayaran terverifikasi' },
+      { label: 'Kas/Denda Langsung (Tanpa Form)', val: 975000,   color: '#FFD43B', note: '9 scan QRIS langsung' },
+      { label: 'Denda Telat Kas & SPJ',           val: 615000,   color: '#FF5E99', note: 'Rp600rb kas + Rp15rb SPJ' },
+      { label: 'Pengembalian Dana & Lainnya',     val: 930000,   color: '#FF7849', note: 'Rp660rb koreksi + Rp270rb lainnya' }
+    ];
+    function renderQris() {
+      const total = QRIS.reduce((s, x) => s + x.val, 0);
       let acc = 0;
-      const circles = GOPAY_SLICES.map(sl => {
+      const segs = QRIS.map(sl => {
         const pct = (sl.val / total) * 100;
         const dash = `${pct.toFixed(2)} ${(100 - pct).toFixed(2)}`;
         const offset = (25 - acc).toFixed(2);
         acc += pct;
-        return `<circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="${sl.color}" stroke-width="6.2" stroke-dasharray="${dash}" stroke-dashoffset="${offset}" />`;
+        return `<circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="${sl.color}" stroke-width="5.8" stroke-dasharray="${dash}" stroke-dashoffset="${offset}" />`;
       }).join('');
-      document.getElementById('gopayDonut').innerHTML = `
-        <circle cx="21" cy="21" r="15.9155" fill="#fff" stroke="#141416" stroke-width="6.8" />
-        ${circles}
-        <circle cx="21" cy="21" r="12.5" fill="#fff" stroke="#141416" stroke-width="0.6" />
-        <text x="21" y="19.5" text-anchor="middle" font-size="3.2" font-weight="800" fill="#767684">156 QRIS</text>
-        <text x="21" y="23.8" text-anchor="middle" font-size="3.6" font-weight="800" fill="#141416">100% COCOK</text>
+      document.getElementById('qrisDonut').innerHTML = `
+        <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#F0ECFC" stroke-width="5.8" />
+        ${segs}
+        <text x="21" y="19.6" text-anchor="middle" font-size="3.1" font-weight="700" fill="#767196">156 QRIS</text>
+        <text x="21" y="23.8" text-anchor="middle" font-size="3.5" font-weight="800" fill="#1E1B3A">100% COCOK</text>
       `;
-      document.getElementById('gopayLegend').innerHTML = GOPAY_SLICES.map(sl => {
+      document.getElementById('qrisLegend').innerHTML = QRIS.map(sl => {
         const pct = ((sl.val / total) * 100).toFixed(1);
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px;">
-            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-              <span class="lg-dot" style="background:${sl.color}; flex-shrink:0;"></span>
+          <div class="q-row">
+            <div style="display:flex; align-items:flex-start; gap:9px; min-width:0;">
+              <span class="dot" style="background:${sl.color}; margin-top:5px; flex-shrink:0;"></span>
               <div style="min-width:0;">
-                <div style="font-weight:800; line-height:1.25;">${sl.label}</div>
-                <div style="font-size:11px; color:var(--ink-muted);">${sl.note}</div>
+                <div style="font-size:14px; font-weight:700; line-height:1.25;">${sl.label}</div>
+                <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">${sl.note}</div>
               </div>
             </div>
             <div style="text-align:right; flex-shrink:0;">
-              <div class="font-mono" style="font-weight:800;">${fmtRp(sl.val)}</div>
-              <div class="font-mono" style="font-size:11px; color:var(--ink-muted);">${pct}%</div>
+              <div class="font-mono" style="font-size:14px; font-weight:800;">${fmtRp(sl.val)}</div>
+              <div class="font-mono" style="font-size:12.5px; color:var(--ink-muted);">${pct}%</div>
             </div>
           </div>`;
       }).join('');
     }
 
-    function updateProjection() {
-      const bank = 10947749;
-      const kwu = 3300000;
-      const medfo = Number(document.getElementById('medfoSlider').value);
-      const total = bank + kwu + medfo;
-      const kasAwal = 13416413;
-      const delta = total - kasAwal;
-      const deltaPct = ((delta / kasAwal) * 100).toFixed(1);
-      document.getElementById('medfoVal').textContent = '+' + fmtRp(medfo);
-      document.getElementById('projTotal').textContent = fmtRp(total) + (medfo === 0 ? '+' : '');
-      document.getElementById('projCompare').innerHTML =
-        `Lebih tinggi <strong style="color:var(--lime);">+${fmtRp(delta)} (+${deltaPct}%)</strong> dibanding dana kas awal periode Maret 2026 (Rp13.416.413)! Kabinet 2027/2028 siap tancap gas.`;
-    }
-    document.getElementById('medfoSlider').addEventListener('input', updateProjection);
-
-    // 6. INTERACTIVE WRAPPED STORY MODE (7 FULL-ENERGY SLIDES)
+    // 7. RECAP MODAL (7 SLIDES, STUDIO MALLOW PASTEL DECK)
     const SLIDES = [
       {
-        bg: 'linear-gradient(155deg, #C8F560 0%, #FFE566 100%)', color: '#141416',
+        bg: 'linear-gradient(155deg, #FFF7CC 0%, #FFEAF3 100%)', color: '#1E1B3A',
         html: `
-          <span class="pill">✨ HMIT ITS 2026/2027</span>
-          <h2 class="font-display" style="font-size:2.3rem; font-weight:800; line-height:1.02; margin:14px 0;">Ready for your Financial Wrapped?</h2>
-          <p style="font-size:14.5px; font-weight:600; opacity:0.86;">81 kegiatan, 46 laporan biaya (SPJ), 156 transaksi QRIS GoPay, dan Rp154,83 Juta perputaran dana dalam satu periode Kabinet Rangkai Asa.</p>
-          <div style="margin-top:22px; padding:16px; border-radius:20px; background:rgba(255,255,255,0.72); border:2px solid #141416;">
-            <div style="font-size:12px; font-weight:800; text-transform:uppercase;">Saldo Akhir Kas HMIT</div>
-            <div class="font-mono" style="font-size:1.95rem; font-weight:800; margin-top:4px;">Rp10.947.749</div>
-            <div style="font-size:12.5px; font-weight:600; margin-top:2px;">Seluruh 68 pengajuan reimburse &amp; 5 peminjaman dana sudah 100% lunas!</div>
+          <span class="tag tag-sky">✨ HMIT ITS 2026/2027</span>
+          <h2 class="font-mallow" style="font-size:34px; line-height:1.08; margin:14px 0;">HMIT 2026 Recap!</h2>
+          <p style="font-size:15.5px; color:var(--ink-soft);">81 kegiatan, 46 laporan biaya (SPJ), 156 transaksi QRIS GoPay, dan Rp154,83 Jt perputaran dana dalam satu periode Kabinet Rangkai Asa.</p>
+          <div style="margin-top:20px; padding:18px; border-radius:22px; background:rgba(255,255,255,0.86); box-shadow:0 8px 20px rgba(30,27,58,0.06);">
+            <div style="font-size:13px; font-weight:700; color:var(--ink-soft);">Saldo Akhir Kas HMIT</div>
+            <div class="font-mono" style="font-size:28px; font-weight:800; margin-top:4px;">Rp10.947.749</div>
+            <div style="font-size:13.5px; color:var(--mint); font-weight:700; margin-top:2px;">100% seluruh 68 pengajuan dana sudah lunas</div>
           </div>`
       },
       {
-        bg: 'linear-gradient(155deg, #FF5A36 0%, #FF8A5B 100%)', color: '#FFFFFF',
+        bg: 'linear-gradient(155deg, #FFE8F1 0%, #FFF3EA 100%)', color: '#1E1B3A',
         html: `
-          <span class="pill" style="background:#141416; color:#FFE566; border-color:#141416;">🔥 Bulan Paling Sibuk</span>
-          <h2 class="font-display" style="font-size:2.3rem; font-weight:800; line-height:1.04; margin:14px 0;">Desember was WILD.</h2>
-          <div class="font-mono" style="font-size:2.1rem; font-weight:800; margin:10px 0; color:#FFE566;">Rp13.875.268</div>
-          <p style="font-size:14.5px; font-weight:500;">Cair dalam satu bulan untuk pelunasan Benchmark UGM, Declare 6.0, ITFest, Trinity &amp; Career Talk. Di bulan yang sama, penggantian dana dari TU kampus juga masuk <strong>Rp19,13 Jt</strong>! Bulan tersibuk #2: <strong>Oktober (Rp11,22 Jt)</strong>.</p>`
+          <span class="tag tag-pink">🔥 Bulan Paling Sibuk</span>
+          <h2 class="font-mallow" style="font-size:34px; line-height:1.08; margin:14px 0;">Desember Paling Ramai!</h2>
+          <div class="font-mono" style="font-size:30px; font-weight:800; color:var(--pink); margin:10px 0;">Rp13.875.268</div>
+          <p style="font-size:15px; color:var(--ink-soft);">Cair dalam satu bulan untuk pelunasan Benchmark UGM, Declare 6.0, ITFest, Trinity &amp; Career Talk. Di bulan yang sama, dana penggantian TU kampus juga masuk <strong>Rp19,13 Jt</strong>! Tersibuk #2: <strong>Oktober (Rp11,22 Jt)</strong>.</p>`
       },
       {
-        bg: 'linear-gradient(155deg, #2E5BFF 0%, #5B8CFF 100%)', color: '#FFFFFF',
+        bg: 'linear-gradient(155deg, #EBF0FF 0%, #EAFBF4 100%)', color: '#1E1B3A',
         html: `
-          <span class="pill" style="background:#C8F560; color:#141416; border-color:#141416;">🏛️ Adu Anggaran Departemen</span>
-          <h2 class="font-display" style="font-size:2rem; font-weight:800; line-height:1.06; margin:12px 0;">DAGRI paling aktif berkegiatan. KWU tidak memakai kas sama sekali.</h2>
+          <span class="tag tag-sky">🏛️ Departemen 2026</span>
+          <h2 class="font-mallow" style="font-size:30px; line-height:1.1; margin:12px 0;">DAGRI paling aktif. KWU nol belanja kas.</h2>
           <div style="display:grid; gap:10px; margin-top:16px;">
-            <div style="background:rgba(0,0,0,0.22); padding:13px; border-radius:18px; border:1.5px solid rgba(255,255,255,0.3);">
-              <div style="font-size:12px; font-weight:700; opacity:0.88;">🔥 PENGELUARAN TERBANYAK (#1)</div>
-              <div class="font-display" style="font-size:1.45rem; font-weight:800;">DAGRI: Rp21,40 Jt</div>
-              <div style="font-size:12px;">28 pengajuan (50,1% total dana kas · Rp11,80 Jt balik dari TU kampus!)</div>
+            <div style="background:rgba(255,255,255,0.88); padding:15px; border-radius:20px;">
+              <div style="font-size:13px; font-weight:800; color:var(--pink);">🔥 TERBANYAK (#1)</div>
+              <div style="font-size:21px; font-weight:800;">DAGRI: Rp21,40 Jt</div>
+              <div style="font-size:13.5px; color:var(--ink-soft);">28 pengajuan (50,1% total dana kas · Rp11,80 Jt balik dari TU)</div>
             </div>
-            <div style="background:#C8F560; color:#141416; padding:13px; border-radius:18px; border:2px solid #141416;">
-              <div style="font-size:12px; font-weight:800;">💎 PALING HEMAT &amp; PENYETOR CUAN (#8)</div>
-              <div class="font-display" style="font-size:1.45rem; font-weight:800;">KWU: Rp0 Pengeluaran Kas</div>
-              <div style="font-size:12px; font-weight:600;">Sudah setor Rp1.334.000 ke HMIT + perkiraan Rp3,30 Jt bagi hasil jaket!</div>
+            <div style="background:rgba(255,255,255,0.88); padding:15px; border-radius:20px;">
+              <div style="font-size:13px; font-weight:800; color:var(--mint);">💎 PALING HEMAT (#8)</div>
+              <div style="font-size:21px; font-weight:800;">KWU: Rp0 Belanja Kas</div>
+              <div style="font-size:13.5px; color:var(--ink-soft);">Sudah setor Rp1.334.000 ke HMIT + estimasi Rp3,30 Jt jaket!</div>
             </div>
           </div>`
       },
       {
-        bg: 'linear-gradient(155deg, #FFE566 0%, #FFF7C2 100%)', color: '#141416',
+        bg: 'linear-gradient(155deg, #FFF8D6 0%, #F3F0FF 100%)', color: '#1E1B3A',
         html: `
-          <span class="pill pill-coral">💸 Top 3 Penopang Dana Talangan</span>
-          <h2 class="font-display" style="font-size:2.05rem; font-weight:800; line-height:1.06; margin:12px 0;">Terima kasih buat para penopang kelancaran acara!</h2>
-          <div style="display:grid; gap:10px; margin-top:14px; font-size:13.5px;">
-            <div style="background:#fff; padding:12px 14px; border-radius:16px; border:2px solid #141416;">
+          <span class="tag tag-lemon">💸 Penopang Dana Talangan</span>
+          <h2 class="font-mallow" style="font-size:30px; line-height:1.1; margin:12px 0;">Top 3 Penopang Acara!</h2>
+          <div style="display:grid; gap:10px; margin-top:14px; font-size:14.5px;">
+            <div style="background:#fff; padding:13px 15px; border-radius:18px; box-shadow:0 4px 12px rgba(30,27,58,0.06);">
               <strong>🥇 Dina Rahmadani (Dagri)</strong><br />
-              <span class="font-mono" style="font-weight:800; color:#FF5A36;">Rp10.246.745</span> · 15 pengajuan (Sekretaris Departemen)
+              <span class="font-mono" style="font-weight:800; color:var(--pink);">Rp10.246.745</span> · 15 pengajuan
             </div>
-            <div style="background:#fff; padding:12px 14px; border-radius:16px; border:2px solid #141416;">
+            <div style="background:#fff; padding:13px 15px; border-radius:18px; box-shadow:0 4px 12px rgba(30,27,58,0.06);">
               <strong>🥈 Tiara Putri Prasetya (PSDM)</strong><br />
-              <span class="font-mono" style="font-weight:800; color:#2E5BFF;">Rp4.394.100</span> · 3 pengajuan (Sekretaris Departemen)
+              <span class="font-mono" style="font-weight:800; color:var(--sky);">Rp4.394.100</span> · 3 pengajuan
             </div>
-            <div style="background:#fff; padding:12px 14px; border-radius:16px; border:2px solid #141416;">
+            <div style="background:#fff; padding:13px 15px; border-radius:18px; box-shadow:0 4px 12px rgba(30,27,58,0.06);">
               <strong>🥉 Diandra Naufal Abror (BPH)</strong><br />
-              <span class="font-mono" style="font-weight:800; color:#2B5900;">Rp4.255.756</span> · 1 pengajuan (Armada Benchmark UGM)
+              <span class="font-mono" style="font-weight:800; color:var(--mint);">Rp4.255.756</span> · 1 pengajuan
             </div>
           </div>`
       },
       {
-        bg: 'linear-gradient(155deg, #151519 0%, #262635 100%)', color: '#FFFFFF',
+        bg: 'linear-gradient(155deg, #EAFBF4 0%, #EBF0FF 100%)', color: '#1E1B3A',
         html: `
-          <span class="pill pill-lime" style="color:#141416;">🪙 Juara Kepatuhan Kas Wajib</span>
-          <h2 class="font-display" style="font-size:2.1rem; font-weight:800; line-height:1.06; margin:12px 0;">BPH memuncaki klasemen di 93.5%! 👑</h2>
-          <p style="font-size:14px; color:#C4C4D4;">Dari 83 pengurus HMIT, terkumpul <strong>Rp10.110.000</strong> (73,8%) dan 25 orang sudah lunas penuh 11 bulan.</p>
-          <div style="display:grid; gap:8px; margin-top:16px; font-size:13.5px;">
-            <div style="display:flex; justify-content:space-between; gap:8px; padding:10px 14px; border-radius:14px; background:rgba(200,245,96,0.16); border:1.5px solid #C8F560;">
-              <span>🥇 BPH (5/7 lunas penuh · 1x denda)</span><strong class="font-mono" style="color:#C8F560;">93.5%</strong>
+          <span class="tag tag-mint">🪙 Klasemen Kas Wajib</span>
+          <h2 class="font-mallow" style="font-size:30px; line-height:1.1; margin:12px 0;">BPH Juara 93,5%! 👑</h2>
+          <p style="font-size:14.5px; color:var(--ink-soft);">Dari 83 pengurus HMIT, terkumpul <strong>Rp10.110.000</strong> (73,8%) dan 25 orang lunas penuh 11 bulan.</p>
+          <div style="display:grid; gap:8px; margin-top:16px; font-size:14.5px;">
+            <div style="display:flex; justify-content:space-between; padding:12px 15px; border-radius:16px; background:#fff;">
+              <strong>🥇 BPH (5/7 lunas penuh)</strong><strong class="font-mono" style="color:var(--sky);">93.5%</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; gap:8px; padding:10px 14px; border-radius:14px; background:rgba(255,255,255,0.08);">
+            <div style="display:flex; justify-content:space-between; padding:12px 15px; border-radius:16px; background:rgba(255,255,255,0.75);">
               <span>🥈 Ristek (4/8 lunas penuh)</span><strong class="font-mono">89.8%</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; gap:8px; padding:10px 14px; border-radius:14px; background:rgba(255,255,255,0.08);">
-              <span>🥉 Adkesma (7/10 lunas penuh, terbanyak!)</span><strong class="font-mono">85.5%</strong>
+            <div style="display:flex; justify-content:space-between; padding:12px 15px; border-radius:16px; background:rgba(255,255,255,0.75);">
+              <span>🥉 Adkesma (7/10 lunas penuh!)</span><strong class="font-mono">85.5%</strong>
             </div>
           </div>`
       },
       {
-        bg: 'linear-gradient(155deg, #D9C8FF 0%, #F4EEFF 100%)', color: '#141416',
+        bg: 'linear-gradient(155deg, #F3F0FF 0%, #FFF0F6 100%)', color: '#1E1B3A',
         html: `
-          <span class="pill pill-cobalt">💎 Sorotan Usaha KWU &amp; QRIS</span>
-          <h2 class="font-display" style="font-size:2rem; font-weight:800; line-height:1.06; margin:12px 0;">Unit usaha jalan, seluruh catatan cocok!</h2>
-          <ul style="list-style:none; display:grid; gap:9px; margin-top:14px; font-size:13.5px; font-weight:600;">
-            <li style="background:#fff; padding:10px 12px; border-radius:13px; border:1.8px solid #141416;">🛍️ KWU sudah menyetor <strong>Rp1.334.000</strong> ke kas HMIT, ditambah perkiraan <strong>+Rp3.300.000</strong> bagi hasil Jaket Himpunan!</li>
-            <li style="background:#fff; padding:10px 12px; border-radius:13px; border:1.8px solid #141416;">📱 Seluruh <strong>156 transaksi QRIS GoPay</strong> (Rp39,96 Jt bersih) sudah dikelompokkan 100% sesuai sumbernya.</li>
-            <li style="background:#fff; padding:10px 12px; border-radius:13px; border:1.8px solid #141416;">🔗 Seluruh <strong>81 kegiatan &amp; 46 laporan biaya (SPJ)</strong> telah dicek silang dengan catatan keuangan.</li>
-          </ul>`
+          <span class="tag tag-pink">🛍️ Usaha &amp; QRIS</span>
+          <h2 class="font-mallow" style="font-size:30px; line-height:1.1; margin:12px 0;">Semua Catatan Cocok!</h2>
+          <div style="display:grid; gap:10px; margin-top:14px; font-size:14.5px;">
+            <div style="background:#fff; padding:13px 15px; border-radius:18px;">🛍️ KWU sudah menyetor <strong>Rp1.334.000</strong> + estimasi <strong>Rp3.300.000</strong> Jaket Himpunan.</div>
+            <div style="background:#fff; padding:13px 15px; border-radius:18px;">🎨 MEDFO menyumbang <strong>Rp25.000</strong> dari denda keterlambatan request.</div>
+            <div style="background:#fff; padding:13px 15px; border-radius:18px;">📱 Seluruh <strong>156 transaksi GoPay QRIS</strong> (Rp39,96 Jt bersih) terdata 100%.</div>
+          </div>`
       },
       {
-        bg: 'linear-gradient(155deg, #141416 0%, #1E2B14 100%)', color: '#FFFFFF',
+        bg: 'linear-gradient(155deg, #EAFBF4 0%, #FFF8D6 100%)', color: '#1E1B3A',
         confetti: true,
         html: `
-          <span class="pill pill-lime" style="color:#141416;">🚀 Dana Warisan 2027</span>
-          <h2 class="font-display" style="font-size:2.1rem; font-weight:800; line-height:1.05; margin:12px 0;">Leaving HMIT richer than we found it! 🎉</h2>
-          <div style="margin:14px 0; padding:16px; border-radius:20px; background:rgba(200,245,96,0.14); border:2px solid #C8F560;">
-            <div style="font-size:12px; color:#C8F560; font-weight:800;">SALDO AKHIR + PERKIRAAN JAKET KWU JAN 2027</div>
-            <div class="font-mono" style="font-size:1.95rem; font-weight:800; color:#C8F560;">Rp14.247.749+</div>
-            <div style="font-size:12.5px; color:#E4E4EE; margin-top:4px;">+ Tambahan bagi hasil &amp; denda request MEDFO (menyusul)</div>
+          <span class="tag tag-mint">🚀 Dana Warisan 2027</span>
+          <h2 class="font-mallow" style="font-size:30px; line-height:1.08; margin:12px 0;">Surplus untuk Kabinet Berikutnya! 🎉</h2>
+          <div style="margin:14px 0; padding:18px; border-radius:22px; background:#fff; box-shadow:0 8px 22px rgba(22,179,124,0.14);">
+            <div style="font-size:13px; font-weight:800; color:#0B7A54;">ESTIMASI TOTAL KAS AWAL 2027</div>
+            <div class="font-mono" style="font-size:29px; font-weight:800; color:var(--mint); margin-top:4px;">Rp14.272.749</div>
+            <div style="font-size:13.5px; color:var(--ink-soft); margin-top:4px;">Rp10.947.749 + Rp3.300.000 KWU + Rp25.000 MEDFO</div>
           </div>
-          <p style="font-size:13.5px; color:#C4C4D4;">Kas awal Maret 2026: Rp13.416.413 → <strong>Surplus +Rp831.336+ (+6.2%)</strong> setelah menuntaskan 81 kegiatan. <em>Mission accomplished, Rangkai Asa!</em></p>`
+          <p style="font-size:14.5px; color:var(--ink-soft);">Kas awal Maret 2026: Rp13.416.413 → <strong>Surplus +Rp856.336 (+6,4%)</strong> setelah menuntaskan 81 kegiatan!</p>`
       }
     ];
 
     let slideIdx = 0;
-    const overlay = document.getElementById('storyOverlay');
-    const phone = document.getElementById('storyPhone');
-    const barsEl = document.getElementById('storyBars');
-    const bodyEl = document.getElementById('storyBody');
-    const counterEl = document.getElementById('storyCounter');
+    const overlay = document.getElementById('recapOverlay');
+    const deck = document.getElementById('recapDeck');
 
     function renderSlide() {
       const s = SLIDES[slideIdx];
-      phone.style.background = s.bg;
-      phone.style.color = s.color;
-      barsEl.innerHTML = SLIDES.map((_, i) => `<div class="story-bar ${i <= slideIdx ? 'done' : ''}"></div>`).join('');
-      counterEl.textContent = `SLIDE ${slideIdx + 1} / ${SLIDES.length}`;
-      bodyEl.innerHTML = s.html;
-      bodyEl.style.animation = 'none';
-      void bodyEl.offsetWidth;
-      bodyEl.style.animation = 'slideUp 0.45s var(--spring)';
+      deck.style.background = s.bg;
+      deck.style.color = s.color;
+      document.getElementById('recapBars').innerHTML = SLIDES.map((_, i) => `<div class="recap-bar ${i <= slideIdx ? 'done' : ''}"></div>`).join('');
+      document.getElementById('recapCounter').textContent = `${slideIdx + 1} / ${SLIDES.length}`;
+      document.getElementById('recapBody').innerHTML = `<div class="recap-anim">${s.html}</div>`;
       document.getElementById('prevSlide').style.visibility = slideIdx === 0 ? 'hidden' : 'visible';
-      document.getElementById('nextSlide').textContent = slideIdx === SLIDES.length - 1 ? 'Done ✨' : 'Next →';
+      document.getElementById('nextSlide').textContent = slideIdx === SLIDES.length - 1 ? 'Selesai ✨' : 'Lanjut →';
       if (s.confetti) burstConfetti();
     }
 
-    function openStory() {
+    function openRecap() {
       slideIdx = 0;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
       renderSlide();
     }
-    function closeStory() {
+    function closeRecap() {
       overlay.classList.remove('open');
       document.body.style.overflow = '';
     }
 
-    ['openStoryTop', 'openStoryHero', 'openStoryFooter'].forEach(id => {
-      document.getElementById(id).addEventListener('click', openStory);
+    ['openRecapTop', 'openRecapHero', 'openRecapFooter'].forEach(id => {
+      document.getElementById(id).addEventListener('click', openRecap);
     });
-    document.getElementById('closeStory').addEventListener('click', closeStory);
-    overlay.addEventListener('click', e => { if (e.target === overlay) closeStory(); });
+    document.getElementById('closeRecap').addEventListener('click', closeRecap);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeRecap(); });
     document.getElementById('prevSlide').addEventListener('click', () => { if (slideIdx > 0) { slideIdx--; renderSlide(); } });
     document.getElementById('nextSlide').addEventListener('click', () => {
-      if (slideIdx < SLIDES.length - 1) { slideIdx++; renderSlide(); } else { closeStory(); }
+      if (slideIdx < SLIDES.length - 1) { slideIdx++; renderSlide(); } else { closeRecap(); }
     });
     document.addEventListener('keydown', e => {
       if (!overlay.classList.contains('open')) return;
-      if (e.key === 'Escape') closeStory();
+      if (e.key === 'Escape') closeRecap();
       if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); document.getElementById('nextSlide').click(); }
       if (e.key === 'ArrowLeft') document.getElementById('prevSlide').click();
     });
 
-    let touchStartX = 0;
-    phone.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    phone.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
+    let touchX = 0;
+    deck.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    deck.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchX;
       if (dx < -45) document.getElementById('nextSlide').click();
       if (dx > 45) document.getElementById('prevSlide').click();
     }, { passive: true });
 
-    // Confetti burst
     function burstConfetti() {
       const c = document.getElementById('confetti');
       const ctx = c.getContext('2d');
       c.width = window.innerWidth; c.height = window.innerHeight;
-      const colors = ['#C8F560', '#2E5BFF', '#FF5A36', '#FFE566', '#D9C8FF', '#4BE3AC'];
-      const parts = Array.from({ length: 85 }, () => ({
+      const cols = ['#5570FF', '#FF5E99', '#FFD43B', '#16B37C', '#8B6CFF', '#FF7849'];
+      const parts = Array.from({ length: 80 }, () => ({
         x: c.width / 2, y: c.height * 0.42,
-        vx: (Math.random() - 0.5) * 16, vy: (Math.random() - 0.85) * 16,
-        size: 6 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360, vr: (Math.random() - 0.5) * 12, life: 95
+        vx: (Math.random() - 0.5) * 15, vy: (Math.random() - 0.85) * 15,
+        size: 7 + Math.random() * 6, color: cols[Math.floor(Math.random() * cols.length)],
+        rot: Math.random() * 360, vr: (Math.random() - 0.5) * 12, life: 92
       }));
       function tick() {
         ctx.clearRect(0, 0, c.width, c.height);
         let alive = false;
         parts.forEach(p => {
           if (p.life <= 0) return;
-          alive = true; p.life--; p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rot += p.vr;
+          alive = true; p.life--; p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.rot += p.vr;
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
-          ctx.fillStyle = p.color; ctx.globalAlpha = Math.min(1, p.life / 25);
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.fillStyle = p.color; ctx.globalAlpha = Math.min(1, p.life / 24);
+          ctx.beginPath(); ctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65, 3); ctx.fill();
           ctx.restore();
         });
         if (alive) requestAnimationFrame(tick); else ctx.clearRect(0, 0, c.width, c.height);
@@ -1349,13 +1450,12 @@
       tick();
     }
 
-    // Hero count-up animation
     function animateHeroRp() {
       const el = document.querySelector('[data-count]');
       const target = Number(el.dataset.count);
       const start = performance.now();
       function step(now) {
-        const t = Math.min(1, (now - start) / 1000);
+        const t = Math.min(1, (now - start) / 950);
         const eased = 1 - Math.pow(1 - t, 3);
         el.textContent = fmtRp(Math.round(target * eased));
         if (t < 1) requestAnimationFrame(step);
@@ -1363,31 +1463,11 @@
       requestAnimationFrame(step);
     }
 
-    // Reliable scroll reveal with instant fallback so no section stays hidden
-    const revealEls = Array.from(document.querySelectorAll('.reveal'));
-    function revealInViewport() {
-      const vh = window.innerHeight || 900;
-      revealEls.forEach(el => {
-        if (el.getBoundingClientRect().top < vh + 100) el.classList.add('in');
-      });
-    }
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
-      }, { threshold: 0.01, rootMargin: '120px 0px' });
-      revealEls.forEach(el => io.observe(el));
-    } else {
-      revealEls.forEach(el => el.classList.add('in'));
-    }
-    window.addEventListener('scroll', revealInViewport, { passive: true });
-    revealInViewport();
-
+    renderBubbles();
     renderMonthly();
     renderDepts();
-    renderMvp();
     renderKas();
-    renderGopayDonut();
-    updateProjection();
+    renderQris();
     animateHeroRp();
   </script>
 </body>
